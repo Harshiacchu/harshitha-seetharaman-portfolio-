@@ -1,17 +1,96 @@
 import { knowledgeBase, type KnowledgeItem } from "@/data/knowledge";
+import { toolkit } from "@/data/content";
+import { KnowledgeIndex } from "@/lib/search/KnowledgeIndex";
 
 /**
- * Lightweight local retrieval: token overlap + alias expansion + tag/title
- * boosting. No embeddings, no network — runs before the model call so the
- * model only ever sees relevant portfolio content.
+ * Local retrieval: BM25 over title / tags / body, with stemming, one-typo
+ * tolerance and a synonym table. No embeddings, no network: it runs before the
+ * model call so the model only ever sees relevant portfolio content.
  */
 
 const STOP = new Set([
-  "a","an","the","is","are","was","were","do","does","did","she","her","hers","he","his","they",
-  "i","you","we","it","its","of","to","in","on","for","with","and","or","but","about","what",
-  "which","who","whom","how","when","where","why","can","could","would","should","has","have",
-  "had","any","some","me","my","that","this","there","their","harshitha","harshithas","please",
-  "tell","show","give","best","most","more","than","at","as","be","been","from","if","so","up",
+  "a",
+  "an",
+  "the",
+  "is",
+  "are",
+  "was",
+  "were",
+  "do",
+  "does",
+  "did",
+  "she",
+  "her",
+  "hers",
+  "he",
+  "his",
+  "they",
+  "i",
+  "you",
+  "we",
+  "it",
+  "its",
+  "of",
+  "to",
+  "in",
+  "on",
+  "for",
+  "with",
+  "and",
+  "or",
+  "but",
+  "about",
+  "what",
+  "which",
+  "who",
+  "whom",
+  "how",
+  "when",
+  "where",
+  "why",
+  "can",
+  "could",
+  "would",
+  "should",
+  "has",
+  "have",
+  "had",
+  "any",
+  "some",
+  "me",
+  "my",
+  "that",
+  "this",
+  "there",
+  "their",
+  "harshitha",
+  "harshithas",
+  "please",
+  "tell",
+  "show",
+  "give",
+  "best",
+  "most",
+  "more",
+  "than",
+  "at",
+  "as",
+  "be",
+  "been",
+  "from",
+  "if",
+  "so",
+  "up",
+  "know",
+  "knows",
+  "familiar",
+  "good",
+  "done",
+  "ever",
+  "much",
+  "many",
+  "kind",
+  "sort",
 ]);
 
 // Alias expansion gives keyword scoring a semantic-ish reach.
@@ -61,7 +140,7 @@ const ALIASES: Record<string, string[]> = {
   teams: ["team", "teamwork", "collaboration", "hackathon"],
   cv: ["resume", "résumé", "download", "contact"],
   resume: ["résumé", "download", "contact"],
-  "résumé": ["resume", "download", "contact"],
+  résumé: ["resume", "download", "contact"],
   contact: ["email", "linkedin", "reach"],
   reach: ["contact", "email"],
   linkedin: ["contact", "profile link"],
@@ -89,32 +168,41 @@ const ALIASES: Record<string, string[]> = {
   results: ["result", "outcome", "evaluation"],
   hobbies: ["interests", "personal", "after hours"],
   location: ["boston", "availability"],
-  start: ["availability", "fall 2026"],
+  start: ["availability", "spring 2027"],
+  // Everyday words recruiters use that the documents phrase differently.
+  company: ["experience", "employment", "internship"],
+  companies: ["experience", "employment", "internship"],
+  employer: ["experience", "employment"],
+  worked: ["experience", "employment", "projects"],
+  tech: ["skills", "stack", "tools"],
+  stack: ["skills", "tools", "languages"],
+  tools: ["skills", "stack"],
+  languages: ["skills", "python", "sql", "typescript"],
+  programming: ["skills", "python", "languages"],
+  llm: ["agents", "claude", "model", "ai"],
+  genai: ["agents", "llm", "claude", "ai"],
+  agentic: ["agents", "llm", "governed"],
+  agents: ["agent", "llm", "nonstop", "governed"],
+  frontend: ["react", "typescript", "full-stack", "web"],
+  backend: ["node", "express", "api", "full-stack"],
+  fullstack: ["full-stack", "react", "node", "web"],
+  website: ["web", "full-stack", "react"],
+  app: ["web", "full-stack", "projects"],
+  apps: ["web", "full-stack", "projects"],
+  graduation: ["education", "masters", "may 2027"],
+  graduating: ["education", "masters", "may 2027"],
+  gpa: ["education", "grades"],
+  relocate: ["location", "boston", "availability"],
+  remote: ["location", "availability"],
+  literature: ["paperscape", "papers", "research", "review"],
+  papers: ["paperscape", "research", "publication"],
+  conference: ["paperscape", "research", "presented"],
+  restaurant: ["back of house", "inspection"],
+  food: ["back of house", "restaurant", "inspection"],
+  testing: ["tests", "evaluation", "validation"],
+  security: ["safety", "validator", "governed", "privacy"],
+  privacy: ["safety", "governed", "private"],
 };
-
-function tokenize(text: string): string[] {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9+#.\s-]/g, " ")
-    .split(/\s+/)
-    .map((t) => t.replace(/^[-.]+|[-.]+$/g, ""))
-    .filter((t) => t.length > 1 && !STOP.has(t));
-}
-
-function expand(tokens: string[], raw: string): string[] {
-  const out = new Set(tokens);
-  const lower = raw.toLowerCase();
-  for (const t of tokens) {
-    for (const a of ALIASES[t] ?? []) out.add(a);
-  }
-  for (const key of Object.keys(ALIASES)) {
-    if (key.includes(" ") && lower.includes(key)) {
-      out.add(key);
-      for (const a of ALIASES[key]) out.add(a);
-    }
-  }
-  return [...out];
-}
 
 export type Retrieved = { item: KnowledgeItem; score: number };
 
@@ -135,49 +223,55 @@ const CATEGORY_WEIGHT: Record<KnowledgeItem["category"], number> = {
   availability: 1.02,
 };
 
+const byId = new Map(knowledgeBase.map((k) => [k.id, k]));
 
-export function retrieve(
-  query: string,
-  history: string[] = [],
-  limit = 4,
-): Retrieved[] {
+/** Built once per server instance; queries are sub-millisecond. */
+const index = new KnowledgeIndex(
+  knowledgeBase.map((k) => ({
+    id: k.id,
+    fields: [
+      { text: k.title, weight: 3 },
+      { text: `${k.tags.join(" ")} ${k.category}`, weight: 2 },
+      { text: k.content, weight: 1 },
+    ],
+  })),
+  { stopWords: STOP, synonyms: ALIASES },
+);
+
+/** Below this, the match is weak: widen the context instead of trusting one hit. */
+const WEAK = 2.5;
+
+export function retrieve(query: string, history: string[] = [], limit = 4): Retrieved[] {
   // Follow-ups such as "what did she use it for?" carry little signal on their
   // own, so recent turns are blended in at a lower weight.
-  const primary = expand(tokenize(query), query);
-  const contextual = expand(tokenize(history.join(" ")), history.join(" "));
-
-  const scored = knowledgeBase.map((item) => {
-    const haystack = `${item.title} ${item.tags.join(" ")} ${item.content}`.toLowerCase();
-    const tagText = `${item.title} ${item.tags.join(" ")} ${item.category}`.toLowerCase();
-
-    let score = 0;
-    for (const term of primary) {
-      if (tagText.includes(term)) score += 3;
-      else if (haystack.includes(term)) score += 1.4;
+  const scores = new Map<string, number>();
+  for (const hit of index.search(query, 12)) scores.set(hit.id, hit.score);
+  if (history.length) {
+    for (const hit of index.search(history.join(" "), 12)) {
+      scores.set(hit.id, (scores.get(hit.id) ?? 0) + hit.score * 0.3);
     }
-    for (const term of contextual) {
-      if (tagText.includes(term)) score += 0.9;
-      else if (haystack.includes(term)) score += 0.35;
-    }
-    // Category priority nudge so the strongest structured category wins ties.
-    score *= CATEGORY_WEIGHT[item.category] ?? 1;
-    return { item, score };
-  });
+  }
 
-  const ranked = scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score);
-  const top = ranked.slice(0, limit);
+  const ranked = [...scores]
+    .map(([id, score]) => {
+      const item = byId.get(id)!;
+      return { item, score: score * (CATEGORY_WEIGHT[item.category] ?? 1) };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  // An unusual phrasing gives a flat, low ranking; pass more context so the
+  // model can still find the answer (or say it isn't in the portfolio).
+  const weak = (ranked[0]?.score ?? 0) < WEAK;
+  const top = ranked.slice(0, weak ? limit + 3 : limit);
 
   // Only attach contact details when the visitor is actually heading there.
-  const wantsContact = /contact|email|reach|hire|resume|résumé|cv|linkedin|touch/i.test(
-    query,
-  );
+  const wantsContact = /contact|email|reach|hire|resume|résumé|cv|linkedin|touch/i.test(query);
   if (wantsContact && !top.some((t) => t.item.id === "contact")) {
-    const contact = knowledgeBase.find((k) => k.id === "contact");
+    const contact = byId.get("contact");
     if (contact) top.push({ item: contact, score: 0 });
   }
   return top;
 }
-
 
 export function formatContext(results: Retrieved[]): string {
   return results
@@ -196,7 +290,7 @@ export function synthesizeReply(question: string, history: string[] = []): strin
     return `Hello! I am Harshitha's portfolio assistant. I can answer questions about her experience, projects, skills, background, and career availability. What would you like to know?\n\n::nofollowup`;
   }
   if (/who are you|what are you|what do you do/i.test(q)) {
-    return `I am the portfolio assistant for Harshitha Seetharaman. I help answer questions about her data systems, database engineering, machine learning work, background, technical skills, and career availability.\n\n::nofollowup`;
+    return `I am the portfolio assistant for Harshitha Seetharaman. I help answer questions about her data engineering, AI agents, machine learning and full-stack work, background, technical skills, and career availability.\n\n::nofollowup`;
   }
 
   // 2. Out of scope queries (trivia, general coding homework, weather, etc.)
@@ -211,42 +305,60 @@ export function synthesizeReply(question: string, history: string[] = []): strin
 
   // - Roles / career fit / availability
   if (/\b(role|roles|exploring|looking for|career|job|internship|hire|opportunities)\b/i.test(q)) {
-    return `Harshitha is currently exploring Fall 2026 internships and early-career opportunities across data, analytics, solutions, product and other technology-facing roles. She is most interested in work where she can combine technical problem-solving with business understanding, communication and building useful systems.\n\n::action Contact & Opportunities | Explore open roles or get in touch directly. | Email Harshitha | mailto:seetharaman.ha@northeastern.edu`;
+    return `Harshitha is currently exploring Spring 2027 internships and early-career opportunities across data, analytics, solutions, product and other technology-facing roles. She is most interested in work where she can combine technical problem-solving with business understanding, communication and building useful systems.\n\n::action Contact & Opportunities | Explore open roles or get in touch directly. | Email Harshitha | mailto:seetharaman.ha@northeastern.edu`;
   }
 
   // - SQL skills / database projects
   if (/\b(sql|database|databases|db|mysql|postgresql|query|indexing|indexes|schema)\b/i.test(q)) {
-    return `AccessMap+ (Academic database project) best showcases her SQL and database design expertise. She designed a normalized relational schema with indexes on high-frequency queries and used EXPLAIN-guided query optimization to evaluate and refine execution plans.\n\n::action AccessMap+ | Explore schema design and query optimization details. | Open project | /#work`;
+    return `AccessMap+ best shows her SQL and database design: a 13-table 3NF MySQL schema with weak entities, a ternary Authority–Place–Feature relationship, composite indexes and EXPLAIN-guided tuning of multi-join queries. Normalization cut data redundancy by 40–50% (query tuning was not benchmarked). HormuzPulse adds warehouse-scale SQL: a dbt Bronze→Silver→Gold star schema in BigQuery.\n\n::action AccessMap+ | Explore the schema design and key decision. | Open project | /#work`;
   }
 
   // - HormuzPulse
   if (/\b(hormuzpulse|shipping|vessel|vessels|port|ports|trade|congestion)\b/i.test(q)) {
-    return `In HormuzPulse (Academic origin · Independently extended), Harshitha built an end-to-end data pipeline that collects vessel, port, and trade-lane information from public feeds, cleans the data, stores it in BigQuery, and schedules updates with Apache Airflow to support same-day reporting on congestion metrics.\n\n::action HormuzPulse | See pipeline architecture and key technical decisions. | Open project | /#work`;
+    return `HormuzPulse is a solo DAMG 7370 project: an Airflow-orchestrated ELT that moves 695K+ AIS vessel records into BigQuery every 6 hours, dbt medallion layers into a 14-table star schema, and a Python surge engine that forecasts port congestion 12 weeks ahead (16 ports), with a Streamlit + Gemini assistant on top.\n\n::action HormuzPulse | See the pipeline and key technical decision. | Open project | /#work`;
   }
 
   // - BrainCost
-  if (/\b(braincost|clinical|intake notes|healthcare|nlp|transformer|pytorch|spacy)\b/i.test(q)) {
-    return `BrainCost (Academic origin · Personal research extension) investigates whether unstructured clinical intake notes can help estimate healthcare resource cost. She built a scikit-learn baseline first, then evaluated a PyTorch transformer model on the same spaCy-cleaned features on held-out cases.\n\n::action BrainCost | View model comparison and evaluation methodology. | Open project | /#work`;
+  if (
+    /\b(braincost|readability|cognitive load|reading difficulty|spacy|sentence-bert|smog)\b/i.test(
+      q,
+    )
+  ) {
+    return `BrainCost predicts how hard a text is to read using linguistic theory rather than syllable counts. It combines 10 interpretable spaCy features with Sentence-BERT embeddings (PCA 384→50), trained on 4,724 CLEAR Corpus excerpts. The hybrid model reaches R² 0.61 vs a SMOG baseline of 0.31; an interpretable model (R² 0.39) powers plain-English explanations. She found and fixed a data-leakage bug before reporting results.\n\n::action BrainCost | View the model comparison and explanations. | Open project | /#work`;
   }
 
   // - Work authorization / visa / sponsorship
-  if (/\b(visa|authorisation|authorization|cpt|opt|f-1|f1|stem|sponsorship|sponsor|eligible|legally)\b/i.test(q)) {
+  if (
+    /\b(visa|authorisation|authorization|cpt|opt|f-1|f1|stem|sponsorship|sponsor|eligible|legally)\b/i.test(
+      q,
+    )
+  ) {
     return `Harshitha is an F-1 student at Northeastern University. For eligible internships, she may work through university-authorized CPT. For eligible post-graduation roles, she expects to use OPT and may qualify for the STEM OPT extension. Work authorisation is subject to university and government approval.\n\n::action Contact Harshitha | Inquire about work authorisation and availability. | View contact info | /#contact`;
   }
 
   // - Technical skills / toolkit
-  if (/\b(skills|skill|technologies|tools|stack|languages|python|bigquery|databricks|airflow|dbt|power bi)\b/i.test(q)) {
-    return `Harshitha's core toolkit spans Languages (Python, SQL), Data & Databases (PostgreSQL, MySQL, BigQuery, Databricks, Apache Spark), Workflows (Apache Airflow, dbt), Analytics & Reporting (Power BI, KPI design), Machine Learning & NLP (scikit-learn, PyTorch, spaCy, Streamlit), and Engineering Tools (Git, Docker).\n\n::action Toolkit | View all tools and technologies. | Open toolkit | /#toolkit`;
+  if (
+    /\b(skills|skill|technologies|tools|stack|languages|python|bigquery|databricks|airflow|dbt|power bi)\b/i.test(
+      q,
+    )
+  ) {
+    return `Harshitha's toolkit: ${toolkit.map((g) => `${g.group} (${g.items.join(", ")})`).join("; ")}.\n\n::action Toolkit | Click any tool to see the projects that use it. | Open toolkit | /#toolkit`;
   }
 
   // - Leadership / teamwork
-  if (/\b(leadership|lead|leader|team|teamwork|cryptrix|symposium|volunteer|csi|hackathon)\b/i.test(q)) {
-    return `Harshitha served as Event Manager for Cryptrix'24, leading 20+ volunteers for a national technical symposium with 500+ attendees. She was also Joint Secretary of the CSI Chennai Chapter and a two-time national finalist in the Smart India Hackathon (2022 & 2024).\n\n::action Background | View her full timeline and achievements. | Open background | /#background`;
+  if (
+    /\b(leadership|lead|leader|team|teamwork|cryptrix|symposium|volunteer|csi|hackathon)\b/i.test(q)
+  ) {
+    return `Harshitha served as Event Manager for Cryptrix'24, leading 20+ volunteers for a national technical symposium with 500+ attendees. She was also Joint Secretary of the CSI Chennai Chapter and a two-time national finalist in the Smart India Hackathon (2022 & 2024), and runner-up at the 2023 CSI hackathon.\n\n::action Background | View her full timeline and achievements. | Open background | /#record`;
   }
 
   // - Education / background
-  if (/\b(education|study|degree|masters|ms|northeastern|khoury|bachelors|graduate|graduation|college|university)\b/i.test(q)) {
-    return `Harshitha is pursuing an MS in Computer Science at Northeastern University's Khoury College (September 2025 – May 2027, expected graduation May 2027), focused on data systems, software development, analytics, and applied computing. She completed her BE in Computer Science and Engineering at St. Joseph's College of Engineering (2021 – 2025).\n\n::action Education & Background | See academic history and timeline. | Open background | /#background`;
+  if (
+    /\b(education|study|degree|masters|ms|northeastern|khoury|bachelors|graduate|graduation|college|university)\b/i.test(
+      q,
+    )
+  ) {
+    return `Harshitha is pursuing an MS in Computer Science at Northeastern University's Khoury College (September 2025 – May 2027, expected graduation May 2027), focused on data systems, software development, analytics, and applied computing. She completed her BE in Computer Science and Engineering at St. Joseph's College of Engineering (2021 – 2025).\n\n::action Education & Background | See academic history and timeline. | Open background | /#record`;
   }
 
   // - Contact / Resume / LinkedIn / Email
@@ -255,7 +367,11 @@ export function synthesizeReply(question: string, history: string[] = []): strin
   }
 
   // - Hobbies / After hours / Reading / K-drama
-  if (/\b(hobby|hobbies|after hours|reading|books|book|chetan bhagat|k-drama|kdrama|movie|subway surfers|cooking)\b/i.test(q)) {
+  if (
+    /\b(hobby|hobbies|after hours|reading|books|book|chetan bhagat|k-drama|kdrama|movie|subway surfers|cooking)\b/i.test(
+      q,
+    )
+  ) {
     return `Outside academics, Harshitha enjoys crime thrillers, K-dramas, horror movies, fiction, volunteering with animals, and cooking. Her current After Hours picks include "One Arranged Murder" by Chetan Bhagat, the K-drama "Teach You a Lesson", and the film "Aaryan".\n\n::action After Hours | View books, films, and the Data Dash game. | Open after hours | /#after-hours`;
   }
 
@@ -281,4 +397,3 @@ export function synthesizeReply(question: string, history: string[] = []): strin
   // 5. Ultimate fallback
   return `That information is not specifically detailed in Harshitha's portfolio. You can email her directly at seetharaman.ha@northeastern.edu to discuss further.\n\n::action Contact Harshitha | Send an inquiry via email. | Email Harshitha | mailto:seetharaman.ha@northeastern.edu`;
 }
-

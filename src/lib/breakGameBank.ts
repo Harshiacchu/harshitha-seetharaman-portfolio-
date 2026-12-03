@@ -108,7 +108,10 @@ export const QUESTIONS: Question[] = [
     ],
     correctAnswerId: "b",
     correctFeedback: ["Unexpected format contained.", "Issue contained."],
-    incorrectFeedback: ["The route still contains bad data.", "Downstream just inherited the mess."],
+    incorrectFeedback: [
+      "The route still contains bad data.",
+      "Downstream just inherited the mess.",
+    ],
     correctEffect: { points: 40, cleanlinessDelta: 8 },
     incorrectEffect: { points: -10, cleanlinessDelta: -12 },
   },
@@ -124,7 +127,10 @@ export const QUESTIONS: Question[] = [
     ],
     correctAnswerId: "b",
     correctFeedback: ["Bad rows isolated. The rest can move.", "Simple and defensible."],
-    incorrectFeedback: ["Reporting has follow-up questions.", "The dashboard has follow-up questions."],
+    incorrectFeedback: [
+      "Reporting has follow-up questions.",
+      "The dashboard has follow-up questions.",
+    ],
     correctEffect: { points: 40, healthDelta: 1 },
     incorrectEffect: { points: -10, extraObstacleDelta: 1 },
   },
@@ -140,10 +146,7 @@ export const QUESTIONS: Question[] = [
     ],
     correctAnswerId: "b",
     correctFeedback: ["Investigated before acted on.", "Good call."],
-    incorrectFeedback: [
-      "The anomaly may have been real signal.",
-      "A silent cap hides the story.",
-    ],
+    incorrectFeedback: ["The anomaly may have been real signal.", "A silent cap hides the story."],
     correctEffect: { points: 40 },
     incorrectEffect: { points: -10, cleanlinessDelta: -8 },
   },
@@ -185,7 +188,8 @@ export const QUESTIONS: Question[] = [
     id: "sql-transaction",
     category: "SQL and databases",
     difficulty: "challenge",
-    prompt: "Two writers occasionally overwrite each other's updates. What addresses the root cause?",
+    prompt:
+      "Two writers occasionally overwrite each other's updates. What addresses the root cause?",
     choices: [
       { id: "a", label: "Retry the failing write more times" },
       { id: "b", label: "Use a transaction with the right isolation for the update" },
@@ -225,7 +229,8 @@ export const QUESTIONS: Question[] = [
     id: "mod-scd",
     category: "Data modelling",
     difficulty: "challenge",
-    prompt: "A customer's region changes. Historical reports must still reflect the old region. What fits?",
+    prompt:
+      "A customer's region changes. Historical reports must still reflect the old region. What fits?",
     choices: [
       { id: "a", label: "Overwrite the region in place" },
       { id: "b", label: "Track history with an effective-dated record" },
@@ -252,7 +257,10 @@ export const QUESTIONS: Question[] = [
     ],
     correctAnswerId: "a",
     correctFeedback: ["Reference data lives in one place.", "Simple and defensible."],
-    incorrectFeedback: ["Now every fix must run everywhere.", "A quick fix created a longer problem."],
+    incorrectFeedback: [
+      "Now every fix must run everywhere.",
+      "A quick fix created a longer problem.",
+    ],
     correctEffect: { points: 40 },
     incorrectEffect: { points: -10 },
   },
@@ -262,7 +270,8 @@ export const QUESTIONS: Question[] = [
     id: "an-metric-overload",
     category: "Analytics and dashboards",
     difficulty: "easy",
-    prompt: "A dashboard contains 40 metrics, but users rely on only five. What is the better next step?",
+    prompt:
+      "A dashboard contains 40 metrics, but users rely on only five. What is the better next step?",
     choices: [
       { id: "a", label: "Prioritise the metrics tied to actual user decisions" },
       { id: "b", label: "Add more metrics so nobody feels left out" },
@@ -300,7 +309,8 @@ export const QUESTIONS: Question[] = [
     id: "an-vanity-metric",
     category: "Analytics and dashboards",
     difficulty: "medium",
-    prompt: "A large metric looks impressive but does not tie to any decision. What is the honest move?",
+    prompt:
+      "A large metric looks impressive but does not tie to any decision. What is the honest move?",
     choices: [
       { id: "a", label: "Keep it because leadership likes the number" },
       { id: "b", label: "Replace it with a smaller metric people actually act on" },
@@ -456,7 +466,11 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-function pickByDifficulty(pool: Question[], diff: Difficulty[], exclude: Set<string>): Question | null {
+function pickByDifficulty(
+  pool: Question[],
+  diff: Difficulty[],
+  exclude: Set<string>,
+): Question | null {
   const candidates = pool.filter((q) => diff.includes(q.difficulty) && !exclude.has(q.id));
   if (candidates.length === 0) return null;
   return shuffle(candidates)[0];
@@ -502,9 +516,7 @@ export function selectRun(): { questions: Question[]; newCount: number } {
   const cats = new Set(chosen.map((q) => q.category));
   if (cats.size < 2 && chosen.length >= 2) {
     const swapIdx = chosen.length - 1;
-    const other = QUESTIONS.find(
-      (q) => !chosenIds.has(q.id) && !cats.has(q.category),
-    );
+    const other = QUESTIONS.find((q) => !chosenIds.has(q.id) && !cats.has(q.category));
     if (other) {
       chosen[swapIdx] = other;
       chosenIds.clear();
@@ -542,9 +554,7 @@ export function adaptThird(
   if (!wantHarder && !wantEasier) return currentThird;
 
   const target: Difficulty = wantHarder ? "challenge" : "easy";
-  const candidates = QUESTIONS.filter(
-    (q) => q.difficulty === target && !usedIds.has(q.id),
-  );
+  const candidates = QUESTIONS.filter((q) => q.difficulty === target && !usedIds.has(q.id));
   if (candidates.length === 0) return currentThird;
   const picked = shuffle(candidates)[0];
   return { ...picked, choices: shuffle(picked.choices) };

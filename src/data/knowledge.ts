@@ -25,33 +25,25 @@ export type KnowledgeItem = {
 };
 
 const projectItems: KnowledgeItem[] = projects.flatMap((p) => {
-  const base = `${p.name} — ${p.status}. ${p.oneLine}`;
+  const nda = p.nda ? ` NDA: ${p.nda} Do not speculate beyond what is written here.` : "";
+  const base = `${p.name}: ${p.title} (${p.context}; ${p.team}; ${p.period}; status: ${p.status}). ${p.oneLine}${nda}`;
+  const tags = [p.id, p.name.toLowerCase(), ...p.category, ...p.stack.map((s) => s.toLowerCase())];
   return [
     {
       id: `project-${p.id}-overview`,
-      title: `${p.name} — overview and status`,
+      title: `${p.name} — overview and what she built`,
       category: "projects" as const,
-      content: `${base} Why she worked on it: ${p.why} What she built: ${p.built} Status label: ${p.status}.`,
-      tags: [p.id, p.name.toLowerCase(), "project", "status", ...p.stack.map((s) => s.toLowerCase())],
+      content: `${base} Problem: ${p.why} ${p.ownership ? `Ownership: ${p.ownership} ` : ""}What she built: ${p.built.join("; ")}. Headline: ${p.headline.value} ${p.headline.label}.${p.aiAssisted ? " Built with AI-assisted development." : ""}`,
+      tags: [...tags, "project", "built", "status"],
       sourceSection: `Open ${p.name}`,
       sourceLink: "/#work",
     },
     {
       id: `project-${p.id}-architecture`,
-      title: `${p.name} — how it works and architecture`,
+      title: `${p.name} — how it works and key decision`,
       category: "projects" as const,
-      content: `${p.name} architecture: ${p.howItWorksText} Flow: ${p.flow.join(" → ")}. Key technical decision: ${p.keyDecision} Technologies used: ${p.stack.join(", ")}.`,
-      tags: [
-        p.id,
-        p.name.toLowerCase(),
-        "architecture",
-        "design",
-        "pipeline",
-        "system",
-        "decision",
-        "trade-off",
-        ...p.stack.map((s) => s.toLowerCase()),
-      ],
+      content: `${p.name} flow: ${p.flow.join(" → ")}. ${p.exampleOutput ? `Example output: ${p.exampleOutput}. ` : ""}Key technical decision: ${p.keyDecision} Technologies: ${p.stack.join(", ")}.`,
+      tags: [...tags, "architecture", "design", "pipeline", "system", "decision", "trade-off"],
       sourceSection: `Open ${p.name}`,
       sourceLink: "/#work",
     },
@@ -59,12 +51,13 @@ const projectItems: KnowledgeItem[] = projects.flatMap((p) => {
       id: `project-${p.id}-result`,
       title: `${p.name} — result, learning and limitations`,
       category: "projects" as const,
-      content: `${p.name} outcome (${p.outcome.kind}): ${p.outcome.text} What she learned: ${p.learned} What she would improve next: ${p.improve}`,
+      content: `${p.name} outcome (${p.outcome.kind}): ${p.outcome.text}${p.outcome.points ? ` ${p.outcome.points.join("; ")}.` : ""}${p.caveat ? ` Limitation: ${p.caveat}` : ""} What she learned: ${p.learned}${p.improve ? ` What she would improve next: ${p.improve}` : ""}`,
       tags: [
         p.id,
         p.name.toLowerCase(),
         "result",
         "outcome",
+        "metric",
         "evaluation",
         "limitation",
         "learned",
@@ -107,7 +100,7 @@ export const knowledgeBase: KnowledgeItem[] = [
       "graduation",
     ],
     sourceSection: "View Background",
-    sourceLink: "/#background",
+    sourceLink: "/#record",
   },
   {
     id: "experience",
@@ -127,7 +120,7 @@ export const knowledgeBase: KnowledgeItem[] = [
       "anjusoft",
     ],
     sourceSection: "View Background",
-    sourceLink: "/#background",
+    sourceLink: "/#record",
     completeness: "partial",
   },
   {
@@ -154,17 +147,17 @@ export const knowledgeBase: KnowledgeItem[] = [
       "presenting",
     ],
     sourceSection: "View Background",
-    sourceLink: "/#background",
+    sourceLink: "/#record",
   },
   {
     id: "research",
     title: "Research",
     category: "research",
     content:
-      "She co-authored and presented an IoT research paper at ICSTSDG 2024. BrainCost also began as coursework and was continued independently as a personal research extension exploring whether short clinical intake notes can help estimate healthcare resource cost.",
+      "She presented IoT research at ICSTSDG 2024: a gravity-fed pet hydration system with a sensor-triggered lid that alerts the owner when water runs low (presented, not published). BrainCost is a personal research project predicting text cognitive load from linguistic theory (Dependency Locality Theory) with interpretable spaCy features and Sentence-BERT embeddings.",
     tags: ["research", "paper", "publication", "conference", "iot", "icstsdg", "academic"],
     sourceSection: "View Background",
-    sourceLink: "/#background",
+    sourceLink: "/#record",
   },
   {
     id: "skills",
@@ -172,7 +165,9 @@ export const knowledgeBase: KnowledgeItem[] = [
     category: "skills",
     content: `Tools and technologies she has actually used, grouped: ${toolkit
       .map((g) => `${g.group}: ${g.items.join(", ")}`)
-      .join(". ")}. Cloud and warehouse-style tools in that list include BigQuery and Databricks. Machine learning and NLP tools include scikit-learn, PyTorch and spaCy. Orchestration and transformation include Apache Airflow and dbt. Reporting includes Power BI.`,
+      .join(
+        ". ",
+      )}. Cloud and warehouse-style tools in that list include BigQuery and Databricks. Machine learning and NLP tools include scikit-learn, PyTorch and spaCy. Orchestration and transformation include Apache Airflow and dbt. Reporting includes Power BI.`,
     tags: [
       "skills",
       "tools",
@@ -209,7 +204,7 @@ export const knowledgeBase: KnowledgeItem[] = [
     title: "How she approaches problems",
     category: "approach",
     content:
-      "Her stated way of working, in order: understand the problem and who will use the result before choosing tools; find and inspect the available data; clean and organise it; build the system; test the result by comparing outputs and inspecting errors; then explain what it means to technical and non-technical audiences. In BrainCost she deliberately built a simple baseline first before justifying a more complex model.",
+      "Her stated way of working, in order: understand the problem and who will use the result before choosing tools; find and inspect the available data; clean and organise it; build the system; test the result by comparing outputs and inspecting errors; then explain what it means to technical and non-technical audiences. In BrainCost she found a data-leakage bug in her own ablation study and re-ran everything with a proper train/test split before reporting results. In Nonstop Reports (built with NonStop Health under an NDA), agents only pick and fill while deterministic code computes and validates every number.",
     tags: [
       "approach",
       "process",
@@ -231,7 +226,7 @@ export const knowledgeBase: KnowledgeItem[] = [
     title: "Career interests and role fit",
     category: "career",
     content:
-      "She is exploring Fall 2026 internships and relevant early-career opportunities across data, analytics, solutions, product and other technology-facing roles. She is most interested in work where she can combine technical problem-solving with business understanding, communication and building useful systems. Her project work spans data engineering, databases and applied machine learning; the portfolio does not state a preference for one of these over the others.",
+      "She is exploring Spring 2027 internships and relevant early-career opportunities across data, analytics, solutions, product and other technology-facing roles. She is most interested in work where she can combine technical problem-solving with business understanding, communication and building useful systems. Her project work spans data engineering, databases and applied machine learning; the portfolio does not state a preference for one of these over the others.",
     tags: [
       "career",
       "roles",
@@ -280,14 +275,14 @@ export const knowledgeBase: KnowledgeItem[] = [
     id: "availability",
     title: "Availability and location",
     category: "availability",
-    content: `${profile.availability}. She is based in ${profile.location} and is exploring Fall 2026 internships and relevant early-career opportunities. The portfolio does not state relocation preferences, salary expectations or exact start dates.`,
+    content: `${profile.availability}. She is based in ${profile.location} and is exploring Spring 2027 internships and relevant early-career opportunities. The portfolio does not state relocation preferences, salary expectations or exact start dates.`,
     tags: [
       "availability",
       "location",
       "boston",
       "start",
       "when",
-      "fall 2026",
+      "spring 2027",
       "relocation",
       "remote",
     ],
@@ -330,10 +325,12 @@ export const knowledgeBase: KnowledgeItem[] = [
     id: "timeline",
     title: "Full background timeline",
     category: "education",
-    content: track.map((t) => `${t.when}: ${t.title}${t.where ? ` (${t.where})` : ""} — ${t.detail}`).join(" "),
+    content: track
+      .map((t) => `${t.when}: ${t.title}${t.where ? ` (${t.where})` : ""} — ${t.detail}`)
+      .join(" "),
     tags: ["timeline", "history", "chronology", "background", "when", "dates"],
     sourceSection: "View Background",
-    sourceLink: "/#background",
+    sourceLink: "/#record",
   },
   ...projectItems,
 ];
@@ -341,6 +338,7 @@ export const knowledgeBase: KnowledgeItem[] = [
 export const starterPrompts = [
   "What roles is Harshitha exploring?",
   "Which project best shows SQL skills?",
+  "Has she built AI agents?",
   "What did she build in HormuzPulse?",
   "What is her work-authorisation status?",
   "What are her strongest technical skills?",

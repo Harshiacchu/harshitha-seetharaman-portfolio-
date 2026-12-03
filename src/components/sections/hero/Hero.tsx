@@ -1,0 +1,92 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { profile } from "@/data/content";
+import { sections } from "@/config/navigation";
+import { easing } from "@/config/theme";
+import { NeonButton, SplitText } from "@/components/primitives";
+import { SignalField } from "@/components/effects";
+import { HeroMetaBar } from "./HeroMetaBar";
+import { HeroStatusCard } from "./HeroStatusCard";
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.9, delay, ease: easing.out },
+});
+
+export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const nameY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  const [first, ...rest] = profile.name.toUpperCase().split(" ");
+  const last = rest.join(" ");
+  const { lead, accent } = splitAccent(profile.tagline);
+
+  return (
+    <section
+      ref={ref}
+      id={sections.top}
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-20"
+    >
+      <SignalField className="opacity-70" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at 70% 20%, color-mix(in oklab, var(--acid) 12%, transparent), transparent 55%), radial-gradient(ellipse at 10% 90%, color-mix(in oklab, var(--spark) 14%, transparent), transparent 50%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-void"
+      />
+
+      <div className="shell relative flex flex-1 flex-col">
+        <HeroMetaBar />
+
+        <motion.h1
+          style={{ y: nameY, opacity: fade }}
+          className="mt-auto pt-16 font-black leading-[0.8] tracking-[-0.02em]"
+        >
+          <span className="block text-[clamp(4.5rem,17vw,17rem)]">
+            <SplitText text={first} immediate delay={0.2} />
+          </span>
+          <span className="block text-[clamp(3rem,11.5vw,11.5rem)] text-outline">
+            <SplitText text={last} immediate delay={0.45} stagger={0.03} />
+          </span>
+        </motion.h1>
+
+        <div className="mt-10 grid gap-10 pb-12 md:mt-14 md:grid-cols-12 md:items-end">
+          <motion.div {...fadeUp(1.0)} className="md:col-span-7">
+            <p className="text-2xl leading-tight md:text-4xl">
+              {lead} <span className="serif italic text-acid">{accent}</span>
+            </p>
+            <p className="mt-5 max-w-xl text-bone-dim md:text-lg">{profile.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <NeonButton href={`#${sections.work}`}>Query my work</NeonButton>
+              <NeonButton href={profile.resumeUrl} variant="ghost" external>
+                Résumé
+              </NeonButton>
+            </div>
+          </motion.div>
+
+          <motion.div {...fadeUp(1.2)} className="md:col-span-4 md:col-start-9">
+            <HeroStatusCard />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Last two words of a line become the italic serif accent. */
+function splitAccent(line: string, accentWords = 2) {
+  const words = line.split(" ");
+  return {
+    lead: words.slice(0, -accentWords).join(" "),
+    accent: words.slice(-accentWords).join(" "),
+  };
+}

@@ -11,35 +11,32 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { seo } from "../config/seo";
+import { ThemeProvider, themeBootScript } from "../lib/theme";
+import { introBootScript } from "../components/features/intro/introStorage";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ink px-4">
-      <div className="max-w-xl w-full">
-        <div className="manila-paper rounded-md p-10 relative overflow-hidden">
-          <div className="mono text-[11px] tracking-[0.2em] text-manila-ink/60 uppercase">
-            CASE #404 · MISSING
-          </div>
-          <h1 className="mt-4 font-display text-5xl md:text-6xl text-manila-ink leading-none">
-            Case not found.
-          </h1>
-          <p className="mt-4 text-manila-ink/80">
-            The file you're after isn't in the archive. Might've been sealed,
-            might never have existed.
-          </p>
-          <div className="mt-8">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 rounded bg-manila-ink text-manila mono text-[11px] uppercase tracking-[0.16em] px-5 py-3 hover:bg-[color:var(--teal)] hover:text-[color:var(--manila-ink)] transition-colors"
-            >
-              ← Back to the archive
-            </Link>
-          </div>
-          <div className="pointer-events-none absolute -bottom-2 -right-2">
-            <div className="stamp stamp-anim">Sealed · No Record</div>
-          </div>
-        </div>
-      </div>
+    <div className="flex min-h-screen flex-col items-start justify-center gap-6 bg-void px-6 text-bone md:px-16">
+      <span className="kicker">
+        <span className="text-acid">ERR</span> / Signal lost
+      </span>
+      <h1
+        className="glitch text-[clamp(6rem,30vw,20rem)] leading-[0.8]"
+        data-text="404"
+        data-active="true"
+      >
+        404
+      </h1>
+      <p className="max-w-md text-bone-dim">
+        This frequency is empty. The page you're after doesn't exist.
+      </p>
+      <Link
+        to="/"
+        className="rounded-full bg-acid px-6 py-3 mono text-xs uppercase tracking-[0.16em] text-void transition-colors hover:bg-bone"
+      >
+        ← Back to base
+      </Link>
     </div>
   );
 }
@@ -87,25 +84,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Harshitha Seetharaman — Case Archive" },
+      { title: seo.title },
       {
         name: "description",
-        content:
-          "Portfolio of Harshitha Seetharaman — data engineer & analyst. Every project filed as a case.",
+        content: seo.description,
       },
       { name: "author", content: "Harshitha Seetharaman" },
-      { property: "og:title", content: "Harshitha Seetharaman — Case Archive" },
+      { property: "og:title", content: seo.title },
       {
         property: "og:description",
-        content:
-          "Portfolio of Harshitha Seetharaman — data engineer & analyst. Every project filed as a case.",
+        content: seo.description,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Harshitha Seetharaman — Case Archive" },
-      { name: "twitter:description", content: "Portfolio of Harshitha Seetharaman — data engineer & analyst. Every project filed as a case." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/36523e46-d01b-476a-856c-93ae82e64282/id-preview-335b2f5c--5d3438a4-0219-43d3-a7ad-aa64dbffe977.lovable.app-1783982191986.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/36523e46-d01b-476a-856c-93ae82e64282/id-preview-335b2f5c--5d3438a4-0219-43d3-a7ad-aa64dbffe977.lovable.app-1783982191986.png" },
+      { name: "twitter:title", content: seo.title },
+      { name: "twitter:description", content: seo.description },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/36523e46-d01b-476a-856c-93ae82e64282/id-preview-335b2f5c--5d3438a4-0219-43d3-a7ad-aa64dbffe977.lovable.app-1783982191986.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/36523e46-d01b-476a-856c-93ae82e64282/id-preview-335b2f5c--5d3438a4-0219-43d3-a7ad-aa64dbffe977.lovable.app-1783982191986.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -118,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap",
+        href: seo.fonts,
       },
     ],
   }),
@@ -130,8 +133,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
         <HeadContent />
       </head>
       <body>
@@ -147,8 +152,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <ThemeProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
