@@ -2,14 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { seo } from "@/config/seo";
 import { MotionProvider } from "@/lib/motion";
 import { WorkProvider } from "@/lib/query";
-import { CornerDock, Footer, Nav } from "@/components/layout";
-import {
-  AmbientOrbs,
-  CustomCursor,
-  EmojiBurstLayer,
-  GrainOverlay,
-  ScrollProgress,
-} from "@/components/effects";
+import { Footer, Nav } from "@/components/layout";
+import { CustomCursor, EmojiBurstLayer, GrainOverlay, ScrollProgress } from "@/components/effects";
 import { About, Contact, Hero, Process, Timeline, Toolkit, Work } from "@/components/sections";
 import { AssistantLauncher } from "@/components/features/assistant";
 import { IntroProvider, IntroReel } from "@/components/features/intro";
@@ -35,7 +29,6 @@ function Index() {
         <EmojiBurstLayer>
           <WorkProvider>
             <IntroReel />
-            <AmbientOrbs />
             <ScrollProgress />
             <Nav />
             <main className="relative z-10 min-h-screen text-bone">
@@ -48,7 +41,6 @@ function Index() {
               <Contact />
             </main>
             <Footer />
-            <CornerDock />
             <AssistantLauncher />
             <CustomCursor />
             <GrainOverlay />

@@ -1,4 +1,3 @@
-export { AmbientOrbs } from "./AmbientOrbs";
 export { CustomCursor } from "./CustomCursor";
 export { GrainOverlay } from "./GrainOverlay";
 export { MotionToggle } from "./MotionToggle";

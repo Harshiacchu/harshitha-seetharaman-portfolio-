@@ -7,7 +7,7 @@ export const profile = {
   name: "Harshitha Seetharaman",
   tagline: "I build data systems, AI agents and the apps people actually use.",
   intro:
-    "MS Computer Science student at Northeastern University. I work end to end — pipelines and warehouses, applied ML, governed AI agents, and the full-stack products that sit on top of them.",
+    "MS Computer Science student at Northeastern, working end to end: pipelines, applied ML, governed AI agents and full-stack apps.",
   location: "Boston, MA",
   /** One line of proof under the hero tagline. */
   proof: "MLOps Engineer apprentice at Non Stop Health · 3rd place, Northeastern MLOps Expo",

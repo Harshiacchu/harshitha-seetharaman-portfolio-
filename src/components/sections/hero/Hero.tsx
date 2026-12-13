@@ -37,7 +37,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 70% 20%, color-mix(in oklab, var(--acid) 12%, transparent), transparent 55%), radial-gradient(ellipse at 10% 90%, color-mix(in oklab, var(--spark) 14%, transparent), transparent 50%)",
+            "radial-gradient(ellipse at 70% 20%, color-mix(in oklab, var(--acid) 10%, transparent), transparent 55%), radial-gradient(ellipse at 10% 90%, color-mix(in oklab, var(--acid) 8%, transparent), transparent 50%)",
         }}
       />
       <div
@@ -48,17 +48,17 @@ export function Hero() {
       <div className="shell relative flex flex-1 flex-col">
         <motion.h1
           style={{ y: nameY, opacity: fade }}
-          className="mt-auto pt-16 font-black uppercase leading-[0.8] tracking-[-0.02em]"
+          className="mt-auto pt-12 font-black uppercase leading-[0.85] tracking-[-0.02em] [overflow-wrap:anywhere]"
         >
-          <span className="block text-[clamp(4.5rem,17vw,17rem)]">
+          <span className="block text-[clamp(3.25rem,11vw,10.5rem)]">
             <SplitText text={first} immediate delay={0.05} />
           </span>{" "}
-          <span className="block text-[clamp(3rem,11.5vw,11.5rem)] text-outline">
+          <span className="block text-[clamp(2.1rem,7.4vw,7rem)] text-outline">
             <SplitText text={last} immediate delay={0.15} stagger={0.02} />
           </span>
         </motion.h1>
 
-        <div className="mt-10 grid gap-10 pb-12 md:mt-14 md:grid-cols-12 md:items-end">
+        <div className="mt-8 grid gap-10 pb-12 md:mt-10 md:pb-24 md:grid-cols-12 md:items-start">
           <motion.div {...fadeUp(0.3)} className="md:col-span-7">
             <p className="text-2xl leading-tight md:text-4xl">
               {lead} <span className="serif italic text-acid">{accent}</span>

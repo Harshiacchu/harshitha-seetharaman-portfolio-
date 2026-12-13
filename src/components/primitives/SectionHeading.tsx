@@ -18,7 +18,7 @@ export function SectionHeading({ index, kicker, title, accent, aside, className 
   return (
     <header className={cn("mb-10 md:mb-14", className)}>
       <Reveal className="flex items-center gap-4 kicker">
-        <span className="text-spark-ink">{index}</span>
+        <span className="text-acid">{index}</span>
         <span>/ {kicker}</span>
         <span className="h-px flex-1 bg-border" aria-hidden />
       </Reveal>

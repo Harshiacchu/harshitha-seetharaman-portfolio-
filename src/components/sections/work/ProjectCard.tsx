@@ -75,7 +75,7 @@ export const ProjectCard = forwardRef<HTMLDivElement, Props>(function ProjectCar
       </p>
 
       <div className="mt-6 flex items-end gap-3 border-t border-border/60 pt-5">
-        <span className="font-display text-4xl font-black leading-none text-acid md:text-5xl">
+        <span className="font-display text-4xl font-black leading-none text-spark-ink md:text-5xl">
           {p.headline.value}
         </span>
         <span className="pb-1 mono text-[11px] leading-tight text-bone-dim">

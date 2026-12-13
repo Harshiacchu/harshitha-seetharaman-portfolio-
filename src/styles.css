@@ -7,7 +7,7 @@
 /* ==================================================================
    NEON SIGNAL — design tokens
    void (bg) · bone (text) · acid (main accent) · spark (second accent, fills only)
-   Dark: lime + orange. Light: violet + neon lime.
+   Ink & Signal. Dark: near-black + teal, amber for metrics. Light: paper + deep teal.
    Legacy names (ink, ivory, steel, brass, burgundy) are kept as
    aliases so shared UI (assistant, shadcn) stays themed.
    ================================================================== */
@@ -78,18 +78,18 @@
   color-scheme: dark;
   --radius: 0.25rem;
 
-  --void: #07070a;
-  --panel: #0e0e14;
-  --panel-2: #0a0a0f;
-  --bone: #edebe6;
-  --bone-dim: #8f8d99;
-  --acid: #c6ff3d;
+  --void: #0b0f14;
+  --panel: #121821;
+  --panel-2: #0e131a;
+  --bone: #e8edf2;
+  --bone-dim: #8b98a5;
+  --acid: #4fd1c5;
   /* Second accent: used as fills and small marks, never body text. */
-  --spark: #ff7a2f;
-  --spark-ink: #ff8a45;
-  --on-spark: #0d0d12;
-  --magenta: #d6d3cc;
-  --cyan: #a3a1ab;
+  --spark: #f5b544;
+  --spark-ink: #f5b544;
+  --on-spark: #0b0f14;
+  --magenta: #d5dde5;
+  --cyan: #9fb0bf;
 
   --background: var(--void);
   --foreground: var(--bone);
@@ -99,16 +99,16 @@
   --popover-foreground: var(--bone);
   --primary: var(--acid);
   --primary-foreground: var(--void);
-  --secondary: #16161f;
+  --secondary: #18202b;
   --secondary-foreground: var(--bone);
-  --muted: #121219;
+  --muted: #121821;
   --muted-foreground: var(--bone-dim);
   --accent: var(--cyan);
   --accent-foreground: var(--void);
   --destructive: var(--magenta);
   --destructive-foreground: #fff;
-  --border: #1f1f2a;
-  --input: #16161f;
+  --border: #1f2935;
+  --input: #18202b;
   --ring: var(--acid);
 
   /* Glass */
@@ -123,29 +123,29 @@
 /* PRINT EDITION — light theme. Accents shift to ink-safe hues for contrast. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --void: #f3f1ec;
+  --void: #f7f8f6;
   --panel: #ffffff;
-  --panel-2: #ebe8e1;
-  --bone: #0d0d12;
-  --bone-dim: #5c5a66;
-  --acid: #4a2bff;
-  --spark: #c8ff1f;
-  --spark-ink: #4a2bff;
-  --on-spark: #0d0d12;
-  --magenta: #2a2833;
-  --cyan: #5c5a66;
+  --panel-2: #eceeeb;
+  --bone: #0e1318;
+  --bone-dim: #55616d;
+  --acid: #0f766e;
+  --spark: #f5b544;
+  --spark-ink: #b45309;
+  --on-spark: #0e1318;
+  --magenta: #1f2933;
+  --cyan: #55616d;
 
-  --secondary: #e7e4dc;
-  --muted: #ebe8e1;
-  --border: #d9d5cb;
-  --input: #e7e4dc;
+  --secondary: #e9ece8;
+  --muted: #eceeeb;
+  --border: #d9ddd7;
+  --input: #e9ece8;
   --destructive-foreground: #fff;
 
   --glass-tint: #ffffff;
   --glass-alpha: 72%;
   --glass-border: rgba(255, 255, 255, 0.85);
   --glass-highlight: rgba(255, 255, 255, 1);
-  --glass-shadow: rgba(30, 20, 80, 0.16);
+  --glass-shadow: rgba(14, 19, 24, 0.12);
   --orb-opacity: 0.16;
 }
 

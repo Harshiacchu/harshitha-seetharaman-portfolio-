@@ -6,7 +6,7 @@ export type Theme = "dark" | "light";
 const STORAGE_KEY = "theme";
 
 /** Runs in <head> before paint so the stored theme never flashes. Keep it tiny and dependency-free. */
-export const themeBootScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})();`;
+export const themeBootScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t="dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})();`;
 
 export const themeMeta: Record<Theme, { label: string }> = {
   dark: { label: "dark mode" },

@@ -1,6 +1,7 @@
 import { profile } from "@/data/content";
 import { sections } from "@/config/navigation";
 import { useIntro } from "@/components/features/intro";
+import { MotionToggle } from "@/components/effects";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,6 +16,7 @@ export function Footer() {
           <button type="button" onClick={play} className="text-left uppercase hover:text-bone">
             ↺ Replay the intro
           </button>
+          <MotionToggle />
           <a href={`#${sections.top}`} className="text-acid hover:underline">
             Back to top ↑
           </a>
