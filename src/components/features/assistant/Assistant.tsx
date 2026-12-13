@@ -164,11 +164,11 @@ export function Assistant({ defaultOpen = false }: { defaultOpen?: boolean }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={open ? "Close portfolio assistant" : "Ask about Harshitha"}
+        aria-label={open ? "Close portfolio assistant" : "Ask about my work"}
         className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-border bg-panel-2 px-4 py-3 text-sm text-ivory shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-burgundy"
       >
         {open ? <X className="size-4" /> : <MessageCircle className="size-4" />}
-        <span className="hidden sm:inline">{open ? "Close" : "Ask about Harshitha"}</span>
+        <span className="hidden sm:inline">{open ? "Close" : "Ask about my work"}</span>
       </button>
 
       {open && (

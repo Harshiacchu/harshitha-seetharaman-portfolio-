@@ -26,18 +26,22 @@ export function ContactLinks() {
           <a
             href={l.href}
             {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="group flex min-w-0 flex-1 items-center justify-between gap-4 py-5"
+            className="group flex min-w-0 flex-1 flex-col items-start gap-1 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-5"
           >
-            <span className="kicker w-20 shrink-0">{l.label}</span>
-            <span className="flex-1 truncate text-base transition-colors group-hover:text-acid md:text-lg">
+            <span className="kicker shrink-0 sm:w-20">{l.label}</span>
+            <span className="w-full truncate text-sm sm:w-auto sm:flex-1 transition-colors group-hover:text-acid sm:text-base md:text-lg">
               {l.value}
             </span>
             <ArrowUpRight
               aria-hidden
-              className="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-acid"
+              className="hidden size-5 shrink-0 transition-transform sm:block duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-acid"
             />
           </a>
-          {l.copy && <CopyEmail email={l.value} />}
+          {l.copy && (
+            <span className="hidden sm:block">
+              <CopyEmail email={l.value} />
+            </span>
+          )}
         </li>
       ))}
     </ul>

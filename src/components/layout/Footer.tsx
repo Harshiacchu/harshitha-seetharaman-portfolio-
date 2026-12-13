@@ -6,7 +6,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   const { play } = useIntro();
   return (
-    <footer className="relative overflow-hidden border-t border-border pt-16 pb-24">
+    <footer className="relative overflow-hidden border-t border-border pt-12 pb-24">
       <div className="shell">
         <div className="flex flex-col justify-between gap-6 kicker md:flex-row">
           <span>
@@ -19,12 +19,6 @@ export function Footer() {
             Back to top ↑
           </a>
         </div>
-      </div>
-      <div
-        aria-hidden
-        className="mt-12 select-none whitespace-nowrap text-center font-display text-[22vw] font-black uppercase leading-[0.75] text-outline opacity-30"
-      >
-        {profile.name.split(" ")[0]}
       </div>
     </footer>
   );

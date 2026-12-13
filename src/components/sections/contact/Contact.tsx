@@ -1,39 +1,31 @@
+import { Mail } from "lucide-react";
 import { profile } from "@/data/content";
 import { sections } from "@/config/navigation";
 import { Section } from "@/components/layout";
-import { MagneticButton, Reveal, SplitText } from "@/components/primitives";
-import { useEmojiBurst } from "@/hooks/use-emoji-burst";
+import { Reveal, SectionHeading } from "@/components/primitives";
 import { ContactLinks } from "./ContactLinks";
 
 export function Contact() {
-  const { burstFrom } = useEmojiBurst();
   return (
-    <Section id={sections.contact} className="overflow-hidden border-t border-border">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 size-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-acid/10 blur-[120px]"
-      />
-      <Reveal className="relative kicker">
-        <span className="text-acid">06</span> / Contact
-      </Reveal>
+    <Section id={sections.contact} className="border-t border-border">
+      <SectionHeading index="06" kicker="Contact" title="Get in touch" />
 
-      <h2 className="relative mt-8 text-[clamp(3.5rem,13vw,13rem)] leading-[0.82]">
-        <SplitText text="Let's build" /> <br />
-        <span className="serif italic normal-case text-acid">something</span>{" "}
-        <SplitText text="useful" delay={0.2} className="text-outline" />
-      </h2>
-
-      <div className="relative mt-16 flex flex-col gap-12 md:flex-row md:items-center md:justify-between">
-        <MagneticButton
-          href={`mailto:${profile.email}`}
-          cursorLabel="Email"
-          onClick={(e) => burstFrom(e.currentTarget, ["👋", "💌", "✨", "💚"], 26)}
-          strength={0.4}
-          className="size-44 rounded-full bg-acid text-void transition-transform duration-300 hover:scale-105 md:size-56"
-        >
-          <span className="mono text-xs font-bold uppercase tracking-[0.2em]">👋 Say hello</span>
-        </MagneticButton>
-        <ContactLinks />
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-start">
+        <Reveal className="flex flex-col items-start gap-6">
+          <p className="max-w-md text-lg text-bone-dim">
+            {profile.availability}. Email is the fastest way to reach me.
+          </p>
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-2 rounded-full bg-acid px-6 py-3 mono text-xs font-bold uppercase tracking-[0.16em] text-void transition-transform duration-300 hover:scale-105"
+          >
+            <Mail aria-hidden className="size-4" />
+            Email me
+          </a>
+        </Reveal>
+        <Reveal delay={0.1} className="min-w-0">
+          <ContactLinks />
+        </Reveal>
       </div>
     </Section>
   );

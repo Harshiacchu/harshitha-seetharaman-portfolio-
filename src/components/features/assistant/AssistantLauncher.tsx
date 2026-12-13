@@ -21,11 +21,11 @@ export function AssistantLauncher() {
       onPointerEnter={() => void loadAssistant()}
       onFocus={() => void loadAssistant()}
       onClick={() => setLoaded(true)}
-      aria-label="Ask about Harshitha"
+      aria-label="Ask about my work"
       className={buttonClass}
     >
       <MessageCircle className="size-4" />
-      <span className="hidden sm:inline">Ask about Harshitha</span>
+      <span className="hidden sm:inline">Ask about my work</span>
     </button>
   );
 
