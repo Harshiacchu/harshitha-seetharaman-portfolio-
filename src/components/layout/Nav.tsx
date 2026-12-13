@@ -40,7 +40,7 @@ export function Nav() {
         transition={{ duration: 0.45, ease: easing.out }}
       >
         <nav
-          className="glass mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full pl-2 pr-2 md:pr-3"
+          className="glass glass-frost mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full pl-2 pr-2 md:pr-3"
           aria-label="Primary"
         >
           <a
@@ -83,6 +83,14 @@ export function Nav() {
               <span className="hidden sm:inline">30-sec brief</span>
               <span className="sm:hidden">Brief</span>
             </button>
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass hidden h-9 items-center rounded-full px-3.5 mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors hover:text-acid sm:inline-flex"
+            >
+              Résumé
+            </a>
             <ThemeToggle />
             <button
               type="button"
@@ -106,7 +114,7 @@ export function Nav() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.6, ease: easing.inOut }}
+            transition={{ duration: 0.35, ease: easing.inOut }}
           >
             <ul className="space-y-2">
               {navItems.map((item, i) => (
@@ -114,7 +122,7 @@ export function Nav() {
                   key={item.id}
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 + i * 0.05, ease: easing.out }}
+                  transition={{ delay: 0.1 + i * 0.03, ease: easing.out }}
                 >
                   <a
                     href={`#${item.id}`}
@@ -127,6 +135,15 @@ export function Nav() {
                 </motion.li>
               ))}
             </ul>
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="mt-6 inline-flex w-fit rounded-full bg-acid px-5 py-2.5 mono text-xs uppercase tracking-[0.14em] text-void"
+            >
+              Résumé
+            </a>
             <p className="mt-10 mono text-[11px] uppercase tracking-[0.18em] text-bone-dim">
               {profile.availability}
             </p>

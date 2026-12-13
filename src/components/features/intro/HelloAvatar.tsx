@@ -2,8 +2,8 @@ import { motion } from "motion/react";
 import { profile } from "@/data/content";
 
 /** Run-in → crouch → jump → land timeline, shared by all parts (seconds). */
-export const HELLO_DURATION = 2.3;
-const ARRIVE = 1.25;
+export const HELLO_DURATION = 1.45;
+const ARRIVE = 0.75;
 const TIMES = [0, 0.4, 0.62, 0.84, 1];
 
 /**
@@ -49,7 +49,8 @@ export function HelloAvatar() {
           transition={{ delay: ARRIVE - 0.1, type: "spring", stiffness: 420, damping: 18 }}
         >
           <p className="font-display text-3xl font-black uppercase leading-none md:text-4xl">
-            Hi, I'm {first} <span className="inline-block animate-[wave_1s_ease-in-out_2]">👋</span>
+            Hi, I'm {first}{" "}
+            <span className="inline-block animate-[wave_0.6s_ease-in-out_2]">👋</span>
           </p>
           <p className="mt-1 mono text-[10px] uppercase tracking-[0.18em] text-bone-dim">
             Welcome to my work

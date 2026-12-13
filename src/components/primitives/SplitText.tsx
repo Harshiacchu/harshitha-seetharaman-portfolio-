@@ -18,34 +18,36 @@ export function SplitText({
   className,
   charClassName,
   delay = 0,
-  stagger = 0.035,
+  stagger = 0.025,
   immediate,
 }: Props) {
   const trigger = immediate
     ? { animate: "show" }
     : { whileInView: "show", viewport: { once: true, margin: "-10% 0px" } };
 
+  // One copy of the text, so search engines and screen readers read it once.
+  // Callers put a real space between adjacent SplitTexts.
   return (
-    <motion.span
-      className={cn("inline-flex overflow-hidden", className)}
-      initial="hidden"
-      {...trigger}
-      transition={{ staggerChildren: stagger, delayChildren: delay }}
-      aria-label={text}
-    >
-      {Array.from(text).map((ch, i) => (
-        <motion.span
-          key={i}
-          aria-hidden
-          className={cn("inline-block", charClassName)}
-          variants={{
-            hidden: { y: "110%", rotate: 6 },
-            show: { y: "0%", rotate: 0, transition: { duration: 0.9, ease: easing.out } },
-          }}
-        >
-          {ch === " " ? " " : ch}
-        </motion.span>
-      ))}
-    </motion.span>
+    <>
+      <motion.span
+        className={cn("inline-flex overflow-hidden", className)}
+        initial="hidden"
+        {...trigger}
+        transition={{ staggerChildren: stagger, delayChildren: delay }}
+      >
+        {Array.from(text).map((ch, i) => (
+          <motion.span
+            key={i}
+            className={cn("inline-block", charClassName)}
+            variants={{
+              hidden: { y: "110%", rotate: 6 },
+              show: { y: "0%", rotate: 0, transition: { duration: 0.55, ease: easing.out } },
+            }}
+          >
+            {ch === " " ? " " : ch}
+          </motion.span>
+        ))}
+      </motion.span>
+    </>
   );
 }

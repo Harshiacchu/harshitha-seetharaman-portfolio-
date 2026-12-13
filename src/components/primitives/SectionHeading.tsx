@@ -25,6 +25,7 @@ export function SectionHeading({ index, kicker, title, accent, aside, className 
       <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <h2 className="text-[clamp(2.75rem,8vw,7rem)] leading-[0.85]">
           <SplitText text={title} />
+          {accent && " "}
           {accent && (
             <span className="serif ml-3 block text-[0.55em] italic text-acid md:inline">
               {accent}

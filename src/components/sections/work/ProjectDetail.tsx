@@ -40,7 +40,7 @@ export function ProjectDetail({ project, onClose }: Props) {
         >
           <button
             type="button"
-            aria-label="Close case file"
+            aria-label="Close project details"
             onClick={onClose}
             className="absolute inset-0 bg-void/50 backdrop-blur-md"
           />
@@ -52,11 +52,11 @@ export function ProjectDetail({ project, onClose }: Props) {
             initial={{ x: "105%" }}
             animate={{ x: 0 }}
             exit={{ x: "105%" }}
-            transition={{ duration: 0.7, ease: easing.inOut }}
+            transition={{ duration: 0.4, ease: easing.inOut }}
           >
             <header className="sticky top-0 z-10 flex items-center justify-between border-b border-border/60 bg-void/70 px-6 py-4 backdrop-blur-xl md:px-10">
               <span className="kicker">
-                Case file / <span className="text-bone">{project.id}</span>
+                Project / <span className="text-bone">{project.id}</span>
               </span>
               <button
                 type="button"
@@ -92,6 +92,18 @@ export function ProjectDetail({ project, onClose }: Props) {
                   <span aria-hidden>🔒</span>
                   <span>{project.nda}</span>
                 </p>
+              )}
+
+              {project.cover && (
+                <img
+                  src={project.cover}
+                  alt={`${project.name} front page`}
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  decoding="async"
+                  className="mt-8 aspect-[16/9] w-full rounded-xl border border-border object-cover object-top"
+                />
               )}
 
               <div className="mt-8 flex flex-wrap gap-2">

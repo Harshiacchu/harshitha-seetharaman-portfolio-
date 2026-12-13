@@ -59,7 +59,7 @@ export function CustomCursor() {
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
       />
       <motion.div
-        className="absolute left-0 top-0 flex items-center justify-center rounded-full border border-acid/70 mix-blend-difference"
+        className="absolute left-0 top-0 flex items-center justify-center rounded-full border border-acid/70"
         style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
         animate={{ width: ringSize, height: ringSize }}
         transition={{ type: "spring", stiffness: 300, damping: 24 }}

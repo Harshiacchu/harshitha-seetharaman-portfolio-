@@ -9,7 +9,7 @@
    void (bg) · bone (text) · acid (main accent) · spark (second accent, fills only)
    Dark: lime + orange. Light: violet + neon lime.
    Legacy names (ink, ivory, steel, brass, burgundy) are kept as
-   aliases so shared UI (assistant, break game, shadcn) stays themed.
+   aliases so shared UI (assistant, shadcn) stays themed.
    ================================================================== */
 
 @theme inline {
@@ -113,7 +113,7 @@
 
   /* Glass */
   --glass-tint: #ffffff;
-  --glass-alpha: 6%;
+  --glass-alpha: 8%;
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-highlight: rgba(255, 255, 255, 0.16);
   --glass-shadow: rgba(0, 0, 0, 0.55);
@@ -142,7 +142,7 @@
   --destructive-foreground: #fff;
 
   --glass-tint: #ffffff;
-  --glass-alpha: 55%;
+  --glass-alpha: 72%;
   --glass-border: rgba(255, 255, 255, 0.85);
   --glass-highlight: rgba(255, 255, 255, 1);
   --glass-shadow: rgba(30, 20, 80, 0.16);
@@ -237,13 +237,18 @@
     color-mix(in oklab, var(--glass-tint) calc(var(--glass-alpha) * 1.6), transparent),
     color-mix(in oklab, var(--glass-tint) var(--glass-alpha), transparent)
   );
-  /* Unprefixed only — the build adds -webkit- for Safari (writing both made it drop this one). */
-  backdrop-filter: blur(22px) saturate(170%);
+  /* No backdrop-filter here: ~40 blurred cards re-blurring the page on every
+     scroll frame was the main source of jank. Only the nav keeps real frost. */
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 1px 0 0 var(--glass-highlight),
     inset 0 -1px 0 0 color-mix(in oklab, var(--glass-shadow) 30%, transparent),
     0 24px 60px -24px var(--glass-shadow);
+}
+
+/* Real frosted blur, for the one or two floating surfaces that need it (nav). */
+@utility glass-frost {
+  backdrop-filter: blur(16px) saturate(160%);
 }
 
 @utility glow-acid {

@@ -5,19 +5,19 @@ import type { Project } from "@/data/types";
 import { useEmojiBurst } from "@/hooks/use-emoji-burst";
 import { easing } from "@/config/theme";
 import { GlassCard, GlitchText } from "@/components/primitives";
-import { cn } from "@/lib/utils";
 
 const MAX_CHIPS = 5;
 
-type Props = { project: Project; wide?: boolean; onOpen: (id: string) => void };
+type Props = { project: Project; onOpen: (id: string) => void };
 
-/** Glass case-file card. The whole card opens the case; the emoji is its own toy. */
+/** Project card: title, problem, my role, one metric, tags, links. The whole card opens the detail panel. */
 export const ProjectCard = forwardRef<HTMLDivElement, Props>(function ProjectCard(
-  { project: p, wide, onOpen },
+  { project: p, onOpen },
   ref,
 ) {
   const { burstFrom } = useEmojiBurst();
-  const extra = p.stack.length - MAX_CHIPS;
+  const live = p.links?.find((l) => l.kind === "live");
+  const code = p.links?.find((l) => l.kind === "github");
 
   return (
     <GlassCard
@@ -26,9 +26,9 @@ export const ProjectCard = forwardRef<HTMLDivElement, Props>(function ProjectCar
       initial={{ opacity: 0, scale: 0.94, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-      transition={{ duration: 0.5, ease: easing.out }}
+      transition={{ duration: 0.35, ease: easing.out }}
       whileHover={{ y: -6 }}
-      className={cn("flex flex-col p-6 md:p-7", wide && "lg:col-span-2")}
+      className="flex flex-col p-6 md:p-7"
     >
       <div className="relative z-10 flex items-start justify-between gap-4">
         <button
@@ -61,23 +61,18 @@ export const ProjectCard = forwardRef<HTMLDivElement, Props>(function ProjectCar
           <GlitchText text={p.name} />
         </h3>
         <p className="mt-1 text-sm font-medium text-bone-dim">{p.title}</p>
+        {p.award && (
+          <p className="mt-3 inline-flex rounded-full border border-acid px-3 py-1 mono text-[10px] uppercase tracking-[0.12em] text-acid">
+            🏆 {p.award}
+          </p>
+        )}
       </div>
 
-      {p.cover && (
-        <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-xl border border-border bg-panel-2">
-          <img
-            src={p.cover}
-            alt={`${p.name} front page`}
-            width={960}
-            height={540}
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover object-top transition-transform duration-700 group-hover/glass:scale-[1.04]"
-          />
-        </div>
-      )}
-
-      <p className={cn("mt-4 text-bone/90", wide ? "md:text-lg" : "text-sm")}>{p.oneLine}</p>
+      <p className="mt-4 text-sm text-bone/90">{p.oneLine}</p>
+      <p className="mt-3 text-sm">
+        <span className="mono text-[10px] uppercase tracking-[0.14em] text-acid">My role </span>
+        <span className="text-bone-dim">{p.role}</span>
+      </p>
 
       <div className="mt-6 flex items-end gap-3 border-t border-border/60 pt-5">
         <span className="font-display text-4xl font-black leading-none text-acid md:text-5xl">
@@ -94,21 +89,18 @@ export const ProjectCard = forwardRef<HTMLDivElement, Props>(function ProjectCar
             {s}
           </span>
         ))}
-        {extra > 0 && <span className="chip">+{extra}</span>}
       </div>
 
-      <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-        <span className="mono text-[10px] uppercase tracking-[0.14em] text-bone-dim">
-          {p.team}
-          {p.aiAssisted && " · AI-assisted build"}
-        </span>
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
+        {live && <CardLink href={live.url}>Live</CardLink>}
+        {code && <CardLink href={code.url}>Code</CardLink>}
         <button
           type="button"
           onClick={() => onOpen(p.id)}
           data-cursor="Open"
-          className="inline-flex items-center gap-1.5 mono text-[11px] uppercase tracking-[0.14em] text-bone after:absolute after:inset-0 after:content-[''] hover:text-acid"
+          className="ml-auto inline-flex items-center gap-1.5 border border-transparent py-1.5 mono text-[11px] uppercase tracking-[0.14em] text-bone after:absolute after:inset-0 after:content-[''] hover:text-acid"
         >
-          Case file
+          Read more
           <ArrowUpRight
             aria-hidden
             className="size-4 transition-transform duration-300 group-hover/glass:rotate-45"
@@ -118,3 +110,18 @@ export const ProjectCard = forwardRef<HTMLDivElement, Props>(function ProjectCar
     </GlassCard>
   );
 });
+
+/** Sits above the card's full-size "Read more" hit area. */
+function CardLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative z-20 inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 mono text-[11px] uppercase tracking-[0.14em] text-bone transition-colors hover:border-acid hover:text-acid"
+    >
+      {children}
+      <ArrowUpRight aria-hidden className="size-3.5" />
+    </a>
+  );
+}

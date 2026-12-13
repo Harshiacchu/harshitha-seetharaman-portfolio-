@@ -95,11 +95,11 @@ const STOP = new Set([
 
 // Alias expansion gives keyword scoring a semantic-ish reach.
 const ALIASES: Record<string, string[]> = {
-  db: ["database", "sql", "mysql", "postgresql", "schema", "accessmap"],
-  database: ["sql", "mysql", "postgresql", "schema", "index", "query", "accessmap"],
+  db: ["database", "sql", "mysql", "postgresql", "schema"],
+  database: ["sql", "mysql", "postgresql", "schema", "index", "query"],
   optimisation: ["index", "indexing", "query", "explain", "tuning", "performance"],
   optimization: ["index", "indexing", "query", "explain", "tuning", "performance"],
-  sql: ["mysql", "postgresql", "query", "database", "accessmap", "bigquery"],
+  sql: ["mysql", "postgresql", "query", "database", "bigquery"],
   cloud: ["bigquery", "databricks", "warehouse", "docker", "airflow"],
   warehouse: ["bigquery", "databricks"],
   pipeline: ["airflow", "etl", "ingestion", "hormuzpulse", "orchestration", "dbt"],
@@ -113,7 +113,6 @@ const ALIASES: Record<string, string[]> = {
   "machine learning": ["scikit-learn", "pytorch", "model", "braincost"],
   healthcare: ["clinical", "braincost", "patient", "cost"],
   clinical: ["braincost", "notes", "healthcare"],
-  accessibility: ["accessmap", "places", "issue", "authority"],
   dashboard: ["power bi", "reporting", "analytics", "kpi"],
   analytics: ["power bi", "reporting", "dashboard", "kpi", "data analysis"],
   visa: ["work authorisation", "opt", "cpt", "f-1", "sponsorship", "h1b", "stem"],
@@ -189,14 +188,14 @@ const ALIASES: Record<string, string[]> = {
   website: ["web", "full-stack", "react"],
   app: ["web", "full-stack", "projects"],
   apps: ["web", "full-stack", "projects"],
-  graduation: ["education", "masters", "may 2027"],
-  graduating: ["education", "masters", "may 2027"],
+  graduation: ["education", "masters", "december 2027"],
+  graduating: ["education", "masters", "december 2027"],
   gpa: ["education", "grades"],
   relocate: ["location", "boston", "availability"],
   remote: ["location", "availability"],
   literature: ["paperscape", "papers", "research", "review"],
   papers: ["paperscape", "research", "publication"],
-  conference: ["paperscape", "research", "presented"],
+  conference: ["paperscape", "research", "icstsdg"],
   restaurant: ["back of house", "inspection"],
   food: ["back of house", "restaurant", "inspection"],
   testing: ["tests", "evaluation", "validation"],
@@ -305,17 +304,19 @@ export function synthesizeReply(question: string, history: string[] = []): strin
 
   // - Roles / career fit / availability
   if (/\b(role|roles|exploring|looking for|career|job|internship|hire|opportunities)\b/i.test(q)) {
-    return `Harshitha is currently exploring Spring 2027 internships and early-career opportunities across data, analytics, solutions, product and other technology-facing roles. She is most interested in work where she can combine technical problem-solving with business understanding, communication and building useful systems.\n\n::action Contact & Opportunities | Explore open roles or get in touch directly. | Email Harshitha | mailto:seetharaman.ha@northeastern.edu`;
+    return `Harshitha is currently exploring Spring 2027 co-ops, internships and early-career opportunities across data, analytics, solutions, product and other technology-facing roles. She is most interested in work where she can combine technical problem-solving with business understanding, communication and building useful systems.\n\n::action Contact & Opportunities | Explore open roles or get in touch directly. | Email Harshitha | mailto:seetharaman.ha@northeastern.edu`;
   }
 
   // - SQL skills / database projects
   if (/\b(sql|database|databases|db|mysql|postgresql|query|indexing|indexes|schema)\b/i.test(q)) {
-    return `AccessMap+ best shows her SQL and database design: a 13-table 3NF MySQL schema with weak entities, a ternary Authority–Place–Feature relationship, composite indexes and EXPLAIN-guided tuning of multi-join queries. Normalization cut data redundancy by 40–50% (query tuning was not benchmarked). HormuzPulse adds warehouse-scale SQL: a dbt Bronze→Silver→Gold star schema in BigQuery.\n\n::action AccessMap+ | Explore the schema design and key decision. | Open project | /#work`;
+    return `HormuzPulse best shows her SQL: a dbt Bronze→Silver→Gold model in BigQuery, a 14-table star schema with lineage tracking, and data-quality tests. In Nonstop Reports (MLOps apprenticeship, under an NDA) she built a text-to-query engine that turns plain-English questions into validated, aggregate-only queries.
+
+::action HormuzPulse | See the pipeline and data model. | Open project | /#work`;
   }
 
   // - HormuzPulse
   if (/\b(hormuzpulse|shipping|vessel|vessels|port|ports|trade|congestion)\b/i.test(q)) {
-    return `HormuzPulse is a solo DAMG 7370 project: an Airflow-orchestrated ELT that moves 695K+ AIS vessel records into BigQuery every 6 hours, dbt medallion layers into a 14-table star schema, and a Python surge engine that forecasts port congestion 12 weeks ahead (16 ports), with a Streamlit + Gemini assistant on top.\n\n::action HormuzPulse | See the pipeline and key technical decision. | Open project | /#work`;
+    return `HormuzPulse is a solo DAMG 7370 project: an Airflow-orchestrated ELT that moves 695K+ AIS vessel records into BigQuery every 6 hours, dbt medallion layers into a 14-table star schema, and a Python surge engine producing 192 congestion forecasts per run (16 ports × 12 weeks), with a Streamlit + Gemini assistant on top.\n\n::action HormuzPulse | See the pipeline and key technical decision. | Open project | /#work`;
   }
 
   // - BrainCost
@@ -338,7 +339,7 @@ export function synthesizeReply(question: string, history: string[] = []): strin
 
   // - Technical skills / toolkit
   if (
-    /\b(skills|skill|technologies|tools|stack|languages|python|bigquery|databricks|airflow|dbt|power bi)\b/i.test(
+    /\b(skills|skill|technologies|tools|stack|languages|python|bigquery|airflow|dbt|power bi)\b/i.test(
       q,
     )
   ) {
@@ -347,9 +348,11 @@ export function synthesizeReply(question: string, history: string[] = []): strin
 
   // - Leadership / teamwork
   if (
-    /\b(leadership|lead|leader|team|teamwork|cryptrix|symposium|volunteer|csi|hackathon)\b/i.test(q)
+    /\b(leadership|lead|leader|team|teamwork|cryptrix|symposium|volunteer|csi|hackathon|e-cell|expo|award)\b/i.test(
+      q,
+    )
   ) {
-    return `Harshitha served as Event Manager for Cryptrix'24, leading 20+ volunteers for a national technical symposium with 500+ attendees. She was also Joint Secretary of the CSI Chennai Chapter and a two-time national finalist in the Smart India Hackathon (2022 & 2024), and runner-up at the 2023 CSI hackathon.\n\n::action Background | View her full timeline and achievements. | Open background | /#record`;
+    return `Harshitha served as Event Manager for Cryptrix'24, leading 20+ volunteers for a national technical symposium with 500+ attendees. She was also Joint Secretary of the CSI Chennai Chapter a two-time national finalist in the Smart India Hackathon (2022 & 2024), 2nd Runner-Up at the 2023 CSI National Product Development Hackathon, and 3rd Place at Northeastern's MLOps Expo (2026). As an E-Cell, IIT Bombay campus ambassador she founded her college's chapter and ranked 33rd of 1,000+ ambassadors.\n\n::action Background | View her full timeline and achievements. | Open background | /#record`;
   }
 
   // - Education / background
@@ -358,21 +361,21 @@ export function synthesizeReply(question: string, history: string[] = []): strin
       q,
     )
   ) {
-    return `Harshitha is pursuing an MS in Computer Science at Northeastern University's Khoury College (September 2025 – May 2027, expected graduation May 2027), focused on data systems, software development, analytics, and applied computing. She completed her BE in Computer Science and Engineering at St. Joseph's College of Engineering (2021 – 2025).\n\n::action Education & Background | See academic history and timeline. | Open background | /#record`;
+    return `Harshitha is pursuing an MS in Computer Science at Northeastern University's Khoury College (September 2025 – December 2027, expected graduation December 2027), focused on data systems, software development, analytics, and applied computing. She completed her BE in Computer Science and Engineering at St. Joseph's College of Engineering (2021 – 2025).\n\n::action Education & Background | See academic history and timeline. | Open background | /#record`;
   }
 
   // - Contact / Resume / LinkedIn / Email
   if (/\b(contact|email|reach|resume|résumé|cv|linkedin|download)\b/i.test(q)) {
-    return `You can reach Harshitha by email at seetharaman.ha@northeastern.edu. You can also view her LinkedIn profile or access her complete résumé directly.\n\n::action Harshitha's Résumé | View education, skills, and full background. | Open résumé | https://drive.google.com/file/d/1eSORUCF8P0HqMtXqZWrMw4oiE5q5rlbV/view?usp=sharing`;
+    return `You can reach Harshitha by email at seetharaman.ha@northeastern.edu. You can also view her LinkedIn profile or access her complete résumé directly.\n\n::action Harshitha's Résumé | View education, skills, and full background. | Open résumé | /Harshitha_Seetharaman_Resume.pdf`;
   }
 
   // - Hobbies / After hours / Reading / K-drama
   if (
-    /\b(hobby|hobbies|after hours|reading|books|book|chetan bhagat|k-drama|kdrama|movie|subway surfers|cooking)\b/i.test(
-      q,
-    )
+    /\b(hobby|hobbies|interests|outside work|reading|books|k-drama|kdrama|movie|cooking)\b/i.test(q)
   ) {
-    return `Outside academics, Harshitha enjoys crime thrillers, K-dramas, horror movies, fiction, volunteering with animals, and cooking. Her current After Hours picks include "One Arranged Murder" by Chetan Bhagat, the K-drama "Teach You a Lesson", and the film "Aaryan".\n\n::action After Hours | View books, films, and the Data Dash game. | Open after hours | /#after-hours`;
+    return `Outside work, Harshitha likes crime thrillers, K-dramas, cooking, and volunteering with animals.
+
+::action About | Read her background. | Open about | /#about`;
   }
 
   // 4. Fallback on ranked retrieval:

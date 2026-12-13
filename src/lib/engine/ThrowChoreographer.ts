@@ -34,10 +34,10 @@ const FAN = [
  * from the viewport centre.
  */
 export class ThrowChoreographer {
-  static readonly STAGGER = 0.11;
-  static readonly FLIGHT = 0.75;
-  static readonly HOLD = 0.6;
-  static readonly SWOOSH = 0.6;
+  static readonly STAGGER = 0.07;
+  static readonly FLIGHT = 0.5;
+  static readonly HOLD = 0.3;
+  static readonly SWOOSH = 0.4;
   static readonly SWOOSH_STAGGER = 0.025;
 
   private readonly rand: () => number;

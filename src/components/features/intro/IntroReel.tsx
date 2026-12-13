@@ -26,7 +26,7 @@ const WIPE_EASE = [0.76, 0, 0.24, 1] as const;
 /**
  * First-visit intro: every app's front page is thrown onto the screen,
  * one swoosh sweeps the pile away, the avatar jumps in to say hi, then it
- * wipes to the site (~5 s).
+ * wipes to the site (~3 s).
  * Click, Esc or "Skip" ends it at once.
  */
 export function IntroReel() {
@@ -95,7 +95,7 @@ function Reel({ onDone }: { onDone: () => void }) {
       className="fixed inset-0 z-[300] cursor-pointer overflow-hidden bg-void"
       initial={{ clipPath: "inset(0 0% 0 0)" }}
       exit={{ clipPath: "inset(0 100% 0 0)" }}
-      transition={{ duration: 0.55, ease: WIPE_EASE }}
+      transition={{ duration: 0.4, ease: WIPE_EASE }}
       onClick={onDone}
     >
       <motion.div
@@ -172,11 +172,7 @@ function ThrownCard({ path, phase, width, children }: CardProps) {
       className="absolute left-1/2 top-1/2 will-change-transform"
       style={{ width, marginLeft: -width / 2, marginTop: -(width * 0.625) / 2 - 16 }}
       initial={{ ...path.from, filter: "blur(4px)" }}
-      animate={
-        throwing
-          ? { ...path.land, filter: "blur(0px)" }
-          : { ...path.exit, filter: "blur(10px)", opacity: 0.6 }
-      }
+      animate={throwing ? { ...path.land, filter: "blur(0px)" } : { ...path.exit, opacity: 0.6 }}
       transition={
         throwing
           ? { duration: ThrowChoreographer.FLIGHT, delay: path.throwDelay, ease: THROW_EASE }

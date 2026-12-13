@@ -1,4 +1,4 @@
-import { profile, projects, toolkit, track, aboutParagraphs, afterHours } from "@/data/content";
+import { profile, projects, toolkit, track, aboutParagraphs } from "@/data/content";
 
 export type KnowledgeItem = {
   id: string;
@@ -84,7 +84,7 @@ export const knowledgeBase: KnowledgeItem[] = [
     title: "Education",
     category: "education",
     content:
-      "Harshitha is pursuing a Master of Science in Computer Science at Northeastern University (Khoury College), September 2025 to May 2027 (expected graduation May 2027), focused on data systems, software development, analytics and applied computing. She completed a Bachelor of Engineering in Computer Science at St. Joseph's College of Engineering between 2021 and 2025.",
+      "Harshitha is pursuing a Master of Science in Computer Science at Northeastern University (Khoury College), September 2025 to December 2027 (expected graduation December 2027), focused on data systems, software development, analytics and applied computing. She completed a Bachelor of Engineering in Computer Science at St. Joseph's College of Engineering between 2021 and 2025.",
     tags: [
       "education",
       "degree",
@@ -107,7 +107,7 @@ export const knowledgeBase: KnowledgeItem[] = [
     title: "Work experience",
     category: "experience",
     content:
-      "The portfolio lists one industry role: Web Development Intern at ANJUSOFT (2023), working on internal and client-facing web development tasks. Her other listed work is academic and independently extended project work rather than employment.",
+      "Industry roles: (1) MLOps Engineer (Apprenticeship) at Non Stop Health (Sep–Dec 2026, Boston) — the platform placed 3rd at Northeastern's MLOps Expo — on an AI reporting platform that turns plain-English business questions into verified reports over sensitive data. She built the text-to-query engine (aggregates only, never individual records), owned the model safety suite enforced as a CI release gate, built an automated result checker and cut validation runtime 39% (31 s to 19 s) by parallelizing Airflow tasks, built the React 19/TypeScript + Node/Express full-stack app with Playwright tests, secured it with invite-only sign-in, one-time email codes and role-based access (auth latency ~400 ms to ~1 ms), and built the release pipeline (CI with secret scanning, Docker, Cloud Run deploy scripts with rollback, retrain trigger, private GPU-hosted LLM). (2) Web Development Intern at ANJUSOFT, Chennai (May–Jun 2023): upgraded production Laravel, built a Dockerized GitHub-based deployment workflow, wrote runbooks the team reused, and built Laravel/PHP/MySQL modules. Leadership: Campus Ambassador for E-Cell, IIT Bombay (Sep–Dec 2024): founded her college chapter, ran workshops and competitions, was treasurer for the summit competition, and ranked 33rd of 1,000+ ambassadors nationwide.",
     tags: [
       "experience",
       "internship",
@@ -118,6 +118,11 @@ export const knowledgeBase: KnowledgeItem[] = [
       "company",
       "intern",
       "anjusoft",
+      "nonstop",
+      "mlops",
+      "apprenticeship",
+      "e-cell",
+      "ambassador",
     ],
     sourceSection: "View Background",
     sourceLink: "/#record",
@@ -128,7 +133,7 @@ export const knowledgeBase: KnowledgeItem[] = [
     title: "Leadership, teamwork and communication",
     category: "leadership",
     content:
-      "Documented leadership and teamwork: Event Manager for Cryptrix'24, where she led more than 20 volunteers organising a national technical symposium attended by more than 500 participants; Joint Secretary of the CSI Chennai Chapter during her undergraduate degree; and Smart India Hackathon national finalist in 2022 and 2024, working on problem statements with a team. Her About section notes she is interested in roles combining technical work with problem-solving, communication and understanding what users or businesses need.",
+      "Documented leadership and teamwork: Event Manager for Cryptrix'24, where she led more than 20 volunteers organising a national technical symposium attended by more than 500 participants; Joint Secretary of the CSI Chennai Chapter during her undergraduate degree; Smart India Hackathon national finalist in 2022 and 2024; 2nd Runner-Up at the 2023 CSI National Product Development Hackathon; 3rd Place at Northeastern's MLOps Expo (2026); and Campus Ambassador for E-Cell, IIT Bombay, where she founded her college's chapter and ranked 33rd of 1,000+ ambassadors. Her About section notes she is interested in roles combining technical work with problem-solving, communication and understanding what users or businesses need.",
     tags: [
       "leadership",
       "team",
@@ -154,7 +159,7 @@ export const knowledgeBase: KnowledgeItem[] = [
     title: "Research",
     category: "research",
     content:
-      "She presented IoT research at ICSTSDG 2024: a gravity-fed pet hydration system with a sensor-triggered lid that alerts the owner when water runs low (presented, not published). BrainCost is a personal research project predicting text cognitive load from linguistic theory (Dependency Locality Theory) with interpretable spaCy features and Sentence-BERT embeddings.",
+      "She co-authored and presented a peer-reviewed paper at ICSTSDG 2024: an IoT gravity-fed pet hydration system with a sensor-triggered lid that alerts the owner when water runs low. BrainCost is a project predicting text cognitive load from linguistic theory (Dependency Locality Theory) with interpretable spaCy features and Sentence-BERT embeddings.",
     tags: ["research", "paper", "publication", "conference", "iot", "icstsdg", "academic"],
     sourceSection: "View Background",
     sourceLink: "/#record",
@@ -167,7 +172,7 @@ export const knowledgeBase: KnowledgeItem[] = [
       .map((g) => `${g.group}: ${g.items.join(", ")}`)
       .join(
         ". ",
-      )}. Cloud and warehouse-style tools in that list include BigQuery and Databricks. Machine learning and NLP tools include scikit-learn, PyTorch and spaCy. Orchestration and transformation include Apache Airflow and dbt. Reporting includes Power BI.`,
+      )}. Cloud tools include BigQuery, Google Cloud Run and Vertex AI. Machine learning and NLP tools include scikit-learn, XGBoost and spaCy. Orchestration and transformation include Apache Airflow and dbt. Reporting includes Power BI.`,
     tags: [
       "skills",
       "tools",
@@ -204,7 +209,7 @@ export const knowledgeBase: KnowledgeItem[] = [
     title: "How she approaches problems",
     category: "approach",
     content:
-      "Her stated way of working, in order: understand the problem and who will use the result before choosing tools; find and inspect the available data; clean and organise it; build the system; test the result by comparing outputs and inspecting errors; then explain what it means to technical and non-technical audiences. In BrainCost she found a data-leakage bug in her own ablation study and re-ran everything with a proper train/test split before reporting results. In Nonstop Reports (built with NonStop Health under an NDA), agents only pick and fill while deterministic code computes and validates every number.",
+      "Her stated way of working: start with who reads the answer before choosing tools (Back of House shows a trend, not violation codes); keep raw, cleaned and reporting data apart (HormuzPulse's layered pipeline); and try to break the result before shipping (the safety suite that gates every Nonstop Reports release). In BrainCost she found a data-leakage bug in her own ablation study and re-ran everything with a proper train/test split before reporting results. In Nonstop Reports (built with Non Stop Health under an NDA), the model only picks and fills while deterministic code computes and validates every number.",
     tags: [
       "approach",
       "process",
@@ -314,12 +319,11 @@ export const knowledgeBase: KnowledgeItem[] = [
     id: "interests",
     title: "Personal interests",
     category: "interests",
-    content: `Outside academics she likes crime thrillers, K-dramas, horror movies, fiction, volunteering with animals and cooking. Her After Hours picks: ${afterHours
-      .map((a) => `${a.category} — ${a.title}`)
-      .join("; ")}.`,
-    tags: ["interests", "hobbies", "personal", "outside work", "fun", "after hours", "reading"],
-    sourceSection: "View After Hours",
-    sourceLink: "/#after-hours",
+    content:
+      "Outside work she likes crime thrillers, K-dramas, cooking, and volunteering with animals.",
+    tags: ["interests", "hobbies", "personal", "outside work", "fun"],
+    sourceSection: "View About",
+    sourceLink: "/#about",
   },
   {
     id: "timeline",

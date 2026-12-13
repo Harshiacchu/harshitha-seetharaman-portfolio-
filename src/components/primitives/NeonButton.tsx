@@ -32,7 +32,7 @@ export function NeonButton({ href, children, variant = "solid", external, classN
       <span
         aria-hidden
         className={cn(
-          "absolute inset-0 -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0",
+          "absolute inset-0 -translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0",
           variant === "solid" ? "bg-bone" : "bg-acid",
         )}
       />

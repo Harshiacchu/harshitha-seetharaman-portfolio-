@@ -34,13 +34,13 @@ export function RecruiterBrief({ open, onClose }: Props) {
             type="button"
             aria-label="Close brief"
             onClick={onClose}
-            className="fixed inset-0 bg-void/40 backdrop-blur-md"
+            className="fixed inset-0 bg-void/80"
           />
           <motion.section
             role="dialog"
             aria-modal="true"
             aria-labelledby="brief-title"
-            className="glass relative w-full max-w-2xl rounded-3xl p-6 md:p-8"
+            className="glass relative w-full max-w-2xl rounded-3xl !bg-panel p-6 md:p-8"
             initial={{ y: -30, scale: 0.96, opacity: 0 }}
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: -20, scale: 0.97, opacity: 0 }}

@@ -7,7 +7,7 @@ export function About() {
   const [lead, ...rest] = aboutParagraphs;
   return (
     <Section id={sections.about} className="border-t border-border">
-      <SectionHeading index="05" kicker="About" title="Signal" accent="behind the noise" />
+      <SectionHeading index="05" kicker="Background" title="About" />
       <div className="grid gap-12 md:grid-cols-12">
         <ScrollRevealText
           text={lead}

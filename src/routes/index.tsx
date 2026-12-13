@@ -10,17 +10,7 @@ import {
   GrainOverlay,
   ScrollProgress,
 } from "@/components/effects";
-import {
-  About,
-  AfterHours,
-  Contact,
-  Hero,
-  Process,
-  SignalBands,
-  Timeline,
-  Toolkit,
-  Work,
-} from "@/components/sections";
+import { About, Contact, Hero, Process, Timeline, Toolkit, Work } from "@/components/sections";
 import { AssistantLauncher } from "@/components/features/assistant";
 import { IntroProvider, IntroReel } from "@/components/features/intro";
 
@@ -50,13 +40,11 @@ function Index() {
             <Nav />
             <main className="relative z-10 min-h-screen text-bone">
               <Hero />
-              <SignalBands />
               <Work />
               <Process />
               <Toolkit />
               <Timeline />
               <About />
-              <AfterHours />
               <Contact />
             </main>
             <Footer />

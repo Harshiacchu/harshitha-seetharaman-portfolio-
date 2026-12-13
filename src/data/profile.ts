@@ -9,17 +9,19 @@ export const profile = {
   intro:
     "MS Computer Science student at Northeastern University. I work end to end — pipelines and warehouses, applied ML, governed AI agents, and the full-stack products that sit on top of them.",
   location: "Boston, MA",
-  availability: "Boston, MA · Open to Spring 2027 opportunities",
+  /** One line of proof under the hero tagline. */
+  proof: "MLOps Engineer apprentice at Non Stop Health · 3rd place, Northeastern MLOps Expo",
+  availability: "Open to Spring 2027 co-ops and internships",
   email: "seetharaman.ha@northeastern.edu",
   linkedin: "https://www.linkedin.com/in/harshitha-seetharaman-97098a213/",
   github: "https://github.com/Harshiacchu",
-  resumeUrl: "https://drive.google.com/file/d/1eSORUCF8P0HqMtXqZWrMw4oiE5q5rlbV/view?usp=sharing",
+  resumeUrl: "/Harshitha_Seetharaman_Resume.pdf",
 };
 
 export const aboutParagraphs: string[] = [
   "I am pursuing my MS in Computer Science at Northeastern University. I like taking a messy, real problem, organising the information behind it, and building something people can actually trust and use.",
   "My work sits where data meets software: pipelines and warehouses, applied machine learning, AI agents wrapped in deterministic checks, and full-stack apps with React and Node. I care about honest numbers — every figure traced, every limit stated.",
-  "Outside academics, I like crime thrillers, K-dramas, horror movies, fiction, volunteering with animals and cooking when I need a break.",
+  "Outside work: crime thrillers, K-dramas, cooking, and volunteering with animals.",
 ];
 
 /** The 30-second version for recruiters. */
@@ -36,8 +38,8 @@ export const recruiterBrief = {
     "BigQuery",
     "Airflow",
     "dbt",
-    "PyTorch",
-    "Claude API",
+    "Cloud Run",
+    "Docker",
   ],
-  education: "MS Computer Science · Northeastern (Khoury) · May 2027",
+  education: "MS Computer Science · Northeastern (Khoury) · expected Dec 2027",
 };

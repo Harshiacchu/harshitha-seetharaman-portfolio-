@@ -1,8 +1,9 @@
 import { motion } from "motion/react";
+import { Moon, Sun } from "lucide-react";
 import { themeMeta, useTheme } from "@/lib/theme";
 
 /**
- * Switches Night signal ↔ Print edition. The page reveals in a circle from the
+ * Switches dark ↔ light mode. The page reveals in a circle from the
  * button; inside it the moon sets and the sun rises on one arc (and back),
  * timed to the reveal so nothing pops in.
  */
@@ -28,11 +29,13 @@ export function ThemeToggle() {
         style={{ originX: 0.5, originY: 1 }}
         initial={false}
         animate={{ rotate: theme === "dark" ? 0 : 180 }}
-        transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
       >
-        <span className="absolute inset-0 grid place-items-center">{themeMeta.dark.emoji}</span>
+        <span className="absolute inset-0 grid place-items-center">
+          <Moon className="size-4" />
+        </span>
         <span className="absolute inset-x-0 top-full grid h-full rotate-180 place-items-center">
-          {themeMeta.light.emoji}
+          <Sun className="size-4" />
         </span>
       </motion.span>
     </button>

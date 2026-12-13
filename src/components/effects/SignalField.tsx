@@ -4,10 +4,14 @@ import { useMotion } from "@/lib/motion";
 import { cssVar, useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-type Props = Partial<SignalFieldOptions> & { className?: string };
+type Props = Partial<SignalFieldOptions> & {
+  className?: string;
+  /** Hold the loop (e.g. while the intro covers the page). */
+  paused?: boolean;
+};
 
-/** React host for SignalFieldRenderer. Pauses off-screen and when motion is off. */
-export function SignalField({ className, ...options }: Props) {
+/** React host for SignalFieldRenderer. Pauses off-screen, when paused, and when motion is off. */
+export function SignalField({ className, paused = false, ...options }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const { animated } = useMotion();
   const { theme } = useTheme();
@@ -21,7 +25,7 @@ export function SignalField({ className, ...options }: Props) {
       ...options,
     }).mount();
 
-    if (!animated) {
+    if (!animated || paused) {
       renderer.renderStill();
       return () => renderer.destroy();
     }
@@ -36,7 +40,7 @@ export function SignalField({ className, ...options }: Props) {
     };
     // options are static per mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [animated, theme]);
+  }, [animated, theme, paused]);
 
   return (
     <canvas ref={ref} aria-hidden className={cn("absolute inset-0 h-full w-full", className)} />

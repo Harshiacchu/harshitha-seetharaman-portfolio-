@@ -1,6 +1,6 @@
 /**
- * Slow-drifting blurred colour fields behind the page.
- * They give the glass surfaces something to refract.
+ * Slow-drifting colour fields behind the page. Soft edges come from a radial
+ * gradient, not filter: blur() — a 110px blur on a half-screen layer is costly.
  */
 const ORBS = [
   { color: "var(--acid)", className: "left-[-10vw] top-[10vh] size-[45vw]", delay: "0s" },
@@ -17,8 +17,12 @@ export function AmbientOrbs() {
       {ORBS.map((o, i) => (
         <div
           key={i}
-          className={`absolute rounded-full blur-[110px] animate-orb will-change-transform ${o.className}`}
-          style={{ background: o.color, opacity: "var(--orb-opacity)", animationDelay: o.delay }}
+          className={`absolute rounded-full animate-orb ${o.className}`}
+          style={{
+            background: `radial-gradient(circle, ${o.color} 0%, transparent 65%)`,
+            opacity: "calc(var(--orb-opacity) * 1.8)",
+            animationDelay: o.delay,
+          }}
         />
       ))}
     </div>

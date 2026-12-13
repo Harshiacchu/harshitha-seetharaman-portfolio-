@@ -11,15 +11,15 @@ type Props = {
 };
 
 /** Fade + rise when scrolled into view. */
-export function Reveal({ children, delay = 0, y = 28, className, as = "div" }: Props) {
+export function Reveal({ children, delay = 0, y = 16, className, as = "div" }: Props) {
   const Comp = motion[as];
   return (
     <Comp
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-8% 0px" }}
-      transition={{ duration: 0.8, delay, ease: easing.out }}
+      viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+      transition={{ duration: 0.45, delay, ease: easing.out }}
     >
       {children}
     </Comp>

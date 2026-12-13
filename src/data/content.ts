@@ -7,4 +7,3 @@ export * from "./profile";
 export * from "./projects";
 export * from "./skills";
 export * from "./track";
-export * from "./after-hours";

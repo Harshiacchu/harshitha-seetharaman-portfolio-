@@ -10,7 +10,7 @@ export function StageCard({ stage, index }: { stage: Stage; index: number }) {
       initial={{ opacity: 0, x: 40 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: "-15% 0px" }}
-      transition={{ duration: 0.7, ease: easing.out }}
+      transition={{ duration: 0.4, ease: easing.out }}
       className="glass group relative rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1 md:p-8"
     >
       <span

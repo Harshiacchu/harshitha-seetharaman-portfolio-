@@ -24,6 +24,10 @@ export type Project = {
   /** e.g. "Course project · DAMG 7370" */
   context: string;
   team: string;
+  /** One line on what I did, shown on the card. */
+  role: string;
+  /** A placing or prize, shown as a badge on the card. */
+  award?: string;
   year: number;
   period: string;
   /** Short badge, e.g. "Live demo", "Proof of concept". */
@@ -59,16 +63,9 @@ export type TrackItem = {
   where?: string;
   range?: string;
   detail: string;
+  /** Optional bullet points, shown under the detail. */
+  points?: string[];
   kind: "education" | "work" | "research" | "leadership" | "award" | "now";
-};
-
-export type AfterHoursItem = {
-  category: string;
-  title: string;
-  subtitle: string;
-  poster: string | null;
-  alt: string;
-  objectPosition: string;
 };
 
 export type ToolGroup = { group: string; items: string[] };

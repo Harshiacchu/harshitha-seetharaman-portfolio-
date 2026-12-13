@@ -23,8 +23,7 @@ export function Process() {
               className="mb-8 md:mb-10"
             />
             <p className="max-w-md text-lg text-bone-dim">
-              The same six moves, every project — whether it ends as a pipeline, a schema or a
-              model.
+              Three habits, each with the project where it mattered most.
             </p>
           </div>
         </div>

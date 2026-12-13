@@ -5,22 +5,23 @@ import { sections } from "@/config/navigation";
 import { easing } from "@/config/theme";
 import { NeonButton, SplitText } from "@/components/primitives";
 import { SignalField } from "@/components/effects";
-import { HeroMetaBar } from "./HeroMetaBar";
+import { useIntro } from "@/components/features/intro";
 import { HeroStatusCard } from "./HeroStatusCard";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, delay, ease: easing.out },
+  transition: { duration: 0.5, delay, ease: easing.out },
 });
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const { playing: introPlaying } = useIntro();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const nameY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-  const [first, ...rest] = profile.name.toUpperCase().split(" ");
+  const [first, ...rest] = profile.name.split(" ");
   const last = rest.join(" ");
   const { lead, accent } = splitAccent(profile.tagline);
 
@@ -30,7 +31,7 @@ export function Hero() {
       id={sections.top}
       className="relative flex min-h-[100svh] flex-col overflow-hidden pt-20"
     >
-      <SignalField className="opacity-70" />
+      <SignalField className="opacity-70" paused={introPlaying} />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -45,35 +46,34 @@ export function Hero() {
       />
 
       <div className="shell relative flex flex-1 flex-col">
-        <HeroMetaBar />
-
         <motion.h1
           style={{ y: nameY, opacity: fade }}
-          className="mt-auto pt-16 font-black leading-[0.8] tracking-[-0.02em]"
+          className="mt-auto pt-16 font-black uppercase leading-[0.8] tracking-[-0.02em]"
         >
           <span className="block text-[clamp(4.5rem,17vw,17rem)]">
-            <SplitText text={first} immediate delay={0.2} />
-          </span>
+            <SplitText text={first} immediate delay={0.05} />
+          </span>{" "}
           <span className="block text-[clamp(3rem,11.5vw,11.5rem)] text-outline">
-            <SplitText text={last} immediate delay={0.45} stagger={0.03} />
+            <SplitText text={last} immediate delay={0.15} stagger={0.02} />
           </span>
         </motion.h1>
 
         <div className="mt-10 grid gap-10 pb-12 md:mt-14 md:grid-cols-12 md:items-end">
-          <motion.div {...fadeUp(1.0)} className="md:col-span-7">
+          <motion.div {...fadeUp(0.3)} className="md:col-span-7">
             <p className="text-2xl leading-tight md:text-4xl">
               {lead} <span className="serif italic text-acid">{accent}</span>
             </p>
-            <p className="mt-5 max-w-xl text-bone-dim md:text-lg">{profile.intro}</p>
+            <p className="mt-5 text-base font-medium text-bone md:text-lg">{profile.proof}</p>
+            <p className="mt-3 max-w-xl text-bone-dim md:text-lg">{profile.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <NeonButton href={`#${sections.work}`}>Query my work</NeonButton>
+              <NeonButton href={`#${sections.work}`}>See my work</NeonButton>
               <NeonButton href={profile.resumeUrl} variant="ghost" external>
                 Résumé
               </NeonButton>
             </div>
           </motion.div>
 
-          <motion.div {...fadeUp(1.2)} className="md:col-span-4 md:col-start-9">
+          <motion.div {...fadeUp(0.4)} className="md:col-span-4 md:col-start-9">
             <HeroStatusCard />
           </motion.div>
         </div>

@@ -8,15 +8,12 @@ export const sections = {
   toolkit: "toolkit",
   record: "record",
   about: "about",
-  afterHours: "after-hours",
   contact: "contact",
 } as const;
 
 export const navItems: NavItem[] = [
   { id: sections.work, label: "Work" },
-  { id: sections.process, label: "Process" },
-  { id: sections.toolkit, label: "Toolkit" },
-  { id: sections.record, label: "Log" },
+  { id: sections.record, label: "Experience" },
   { id: sections.about, label: "About" },
   { id: sections.contact, label: "Contact" },
 ];
