@@ -27,7 +27,7 @@ export class SignalFieldRenderer extends CanvasRenderer {
       amplitude: 10,
       radius: 180,
       baseColor: "#edebe6",
-      hotColor: "#4fd1c5",
+      hotColor: "#ff5a4f",
       ...options,
     };
     this.pointer = new PointerTracker(canvas);

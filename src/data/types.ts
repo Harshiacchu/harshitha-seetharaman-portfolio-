@@ -35,6 +35,10 @@ export type Project = {
   oneLine: string;
   /** The single number a recruiter should remember. */
   headline: { value: string; label: string };
+  /** Rubber stamp on the card, e.g. "Checked". Use sparingly. */
+  stamp?: string;
+  /** Handwritten margin note beside the headline number. Jokes live here, not in the copy. */
+  note?: string;
   why: string;
   built: string[];
   /** Clarifies ownership on team projects. */

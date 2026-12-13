@@ -28,6 +28,8 @@ export const projects: Project[] = [
     oneLine:
       "Plain-English questions become verified reports: code computes every number, and every answer is checked before it reaches a user.",
     headline: { value: "3rd", label: "Place · Northeastern MLOps Expo" },
+    stamp: "Checked",
+    note: "← not 1st. yet.",
     why: "Reports usually wait on an analyst. Letting a language model answer freely is risky: it can invent numbers or show someone data they shouldn't see. The system had to be both flexible and safe with sensitive data.",
     ownership: "Team project. The parts below are mine.",
     built: [
@@ -85,6 +87,7 @@ export const projects: Project[] = [
       value: "192",
       label: "congestion forecasts per run · 16 ports · 695K+ vessel records",
     },
+    note: "← real number. checked twice.",
     why: "Vessel positions, port activity and trade volumes come from separate sources. Comparing them by hand is slow and inconsistent, and it can't answer the forward-looking question: which ports will choke when traffic floods back, and where should ships go instead?",
     built: [
       "Ingestion of live AIS vessel-tracking data and UNCTAD trade volumes into a GCS data lake",
@@ -134,6 +137,7 @@ export const projects: Project[] = [
     oneLine:
       "Turns Boston's health-inspection records into reports anyone can read, so diners can see how a kitchen is really doing.",
     headline: { value: "Live", label: "deployed full-stack app · CI lint checks" },
+    stamp: "Shipped",
     why: "The city publishes inspection results as violation codes. They're public, but nobody outside the industry can read them — and a single inspection says nothing about whether a restaurant is getting better or worse.",
     ownership: "Team of 2. I built Kitchen Reports and the Visit Log.",
     built: [

@@ -15,6 +15,9 @@ export function Contact() {
           <p className="max-w-md text-lg text-bone-dim">
             {profile.availability}. Email is the fastest way to reach me.
           </p>
+          <p aria-hidden className="hand -rotate-2 text-2xl md:text-3xl">
+            okay, you read everything. let&apos;s talk →
+          </p>
           <a
             href={`mailto:${profile.email}`}
             className="inline-flex items-center gap-2 rounded-full bg-acid px-6 py-3 mono text-xs font-bold uppercase tracking-[0.16em] text-void transition-transform duration-300 hover:scale-105"

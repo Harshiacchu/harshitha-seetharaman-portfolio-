@@ -4,7 +4,7 @@ import { categoryLabels } from "@/data/content";
 import type { Project } from "@/data/types";
 import { useEmojiBurst } from "@/hooks/use-emoji-burst";
 import { easing } from "@/config/theme";
-import { GlassCard, GlitchText } from "@/components/primitives";
+import { GlassCard, GlitchText, Stamp } from "@/components/primitives";
 
 const MAX_CHIPS = 5;
 
@@ -27,7 +27,7 @@ export const ProjectCard = forwardRef<HTMLDivElement, Props>(function ProjectCar
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
       transition={{ duration: 0.35, ease: easing.out }}
-      whileHover={{ y: -6 }}
+      whileHover={{ y: -4, rotate: -0.5 }}
       className="flex flex-col p-6 md:p-7"
     >
       <div className="relative z-10 flex items-start justify-between gap-4">
@@ -81,7 +81,13 @@ export const ProjectCard = forwardRef<HTMLDivElement, Props>(function ProjectCar
         <span className="pb-1 mono text-[11px] leading-tight text-bone-dim">
           {p.headline.label}
         </span>
+        {p.stamp && <Stamp label={p.stamp} className="ml-auto shrink-0 self-center" />}
       </div>
+      {p.note && (
+        <p aria-hidden className="hand mt-1 -rotate-1 text-xl">
+          {p.note}
+        </p>
+      )}
 
       <div className="mt-5 flex flex-wrap gap-1.5">
         {p.stack.slice(0, MAX_CHIPS).map((s) => (

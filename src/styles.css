@@ -7,7 +7,8 @@
 /* ==================================================================
    NEON SIGNAL — design tokens
    void (bg) · bone (text) · acid (main accent) · spark (second accent, fills only)
-   Ink & Signal. Dark: near-black + teal, amber for metrics. Light: paper + deep teal.
+   THE RED PEN. Paper + ink. acid = red pen, spark = yellow highlighter,
+   cyan = blue ballpoint (margin notes). Dark is the "night shift" desk.
    Legacy names (ink, ivory, steel, brass, burgundy) are kept as
    aliases so shared UI (assistant, shadcn) stays themed.
    ================================================================== */
@@ -64,6 +65,7 @@
   --font-display: "Big Shoulders Display", "Impact", sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
@@ -78,18 +80,18 @@
   color-scheme: dark;
   --radius: 0.25rem;
 
-  --void: #0b0f14;
-  --panel: #121821;
-  --panel-2: #0e131a;
-  --bone: #e8edf2;
-  --bone-dim: #8b98a5;
-  --acid: #4fd1c5;
+  --void: #14110e;
+  --panel: #1d1914;
+  --panel-2: #171410;
+  --bone: #f2ebdd;
+  --bone-dim: #a59b88;
+  --acid: #ff5a4f;
   /* Second accent: used as fills and small marks, never body text. */
-  --spark: #f5b544;
-  --spark-ink: #f5b544;
-  --on-spark: #0b0f14;
-  --magenta: #d5dde5;
-  --cyan: #9fb0bf;
+  --spark: #ffe14d;
+  --spark-ink: #ffe14d;
+  --on-spark: #17130f;
+  --magenta: #f2ebdd;
+  --cyan: #7c93ff;
 
   --background: var(--void);
   --foreground: var(--bone);
@@ -99,53 +101,53 @@
   --popover-foreground: var(--bone);
   --primary: var(--acid);
   --primary-foreground: var(--void);
-  --secondary: #18202b;
+  --secondary: #221d17;
   --secondary-foreground: var(--bone);
-  --muted: #121821;
+  --muted: #1d1914;
   --muted-foreground: var(--bone-dim);
   --accent: var(--cyan);
   --accent-foreground: var(--void);
   --destructive: var(--magenta);
   --destructive-foreground: #fff;
-  --border: #1f2935;
-  --input: #18202b;
+  --border: #2c261e;
+  --input: #221d17;
   --ring: var(--acid);
 
   /* Glass */
   --glass-tint: #ffffff;
   --glass-alpha: 8%;
   --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-highlight: rgba(255, 255, 255, 0.16);
-  --glass-shadow: rgba(0, 0, 0, 0.55);
+  --glass-highlight: rgba(255, 255, 255, 0.03);
+  --glass-shadow: rgba(0, 0, 0, 0.5);
   --orb-opacity: 0.1;
 }
 
 /* PRINT EDITION — light theme. Accents shift to ink-safe hues for contrast. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --void: #f7f8f6;
-  --panel: #ffffff;
-  --panel-2: #eceeeb;
-  --bone: #0e1318;
-  --bone-dim: #55616d;
-  --acid: #0f766e;
-  --spark: #f5b544;
-  --spark-ink: #b45309;
-  --on-spark: #0e1318;
-  --magenta: #1f2933;
-  --cyan: #55616d;
+  --void: #f3ede0;
+  --panel: #fbf7ee;
+  --panel-2: #eae2d1;
+  --bone: #17130f;
+  --bone-dim: #6b6254;
+  --acid: #d92d20;
+  --spark: #ffe14d;
+  --spark-ink: #8a5a00;
+  --on-spark: #17130f;
+  --magenta: #17130f;
+  --cyan: #2f4bdb;
 
-  --secondary: #e9ece8;
-  --muted: #eceeeb;
-  --border: #d9ddd7;
-  --input: #e9ece8;
+  --secondary: #efe8da;
+  --muted: #eae2d1;
+  --border: #d8cfbc;
+  --input: #efe8da;
   --destructive-foreground: #fff;
 
   --glass-tint: #ffffff;
   --glass-alpha: 72%;
   --glass-border: rgba(255, 255, 255, 0.85);
-  --glass-highlight: rgba(255, 255, 255, 1);
-  --glass-shadow: rgba(14, 19, 24, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --glass-shadow: rgba(60, 40, 10, 0.16);
   --orb-opacity: 0.16;
 }
 
@@ -230,20 +232,15 @@
   }
 }
 
-/* Apple-style frosted glass. Pair with <GlassCard> for the pointer-tracked specular. */
+/* Paper sheet: opaque panel, hairline edge, soft paper shadow. (Name kept
+   from the old glass look so every surface switched in one place.) */
 @utility glass {
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--glass-tint) calc(var(--glass-alpha) * 1.6), transparent),
-    color-mix(in oklab, var(--glass-tint) var(--glass-alpha), transparent)
-  );
-  /* No backdrop-filter here: ~40 blurred cards re-blurring the page on every
-     scroll frame was the main source of jank. Only the nav keeps real frost. */
-  border: 1px solid var(--glass-border);
+  background: var(--panel);
+  border: 1px solid var(--border);
   box-shadow:
     inset 0 1px 0 0 var(--glass-highlight),
-    inset 0 -1px 0 0 color-mix(in oklab, var(--glass-shadow) 30%, transparent),
-    0 24px 60px -24px var(--glass-shadow);
+    0 1px 0 0 color-mix(in oklab, var(--glass-shadow) 40%, transparent),
+    0 18px 30px -22px var(--glass-shadow);
 }
 
 /* Real frosted blur, for the one or two floating surfaces that need it (nav). */
@@ -475,4 +472,37 @@ html.intro-pending::after {
   75% {
     transform: rotate(-10deg);
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Red-pen toolkit                                                     */
+/* ------------------------------------------------------------------ */
+
+/* Yellow highlighter swipe. One or two phrases per screen, no more. */
+@utility hl {
+  background: linear-gradient(var(--spark), var(--spark)) no-repeat left / 0% 100%;
+  color: var(--on-spark);
+  padding: 0 0.2em;
+  margin: 0 -0.1em;
+  border-radius: 2px;
+  animation: hl-swipe 0.7s 0.9s ease-out forwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes hl-swipe {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* Handwritten margin note, in blue ballpoint. */
+@utility hand {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--cyan);
 }

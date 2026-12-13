@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 type Props = Omit<HTMLMotionProps<"div">, "ref"> & {
   ref?: Ref<HTMLDivElement>;
-  /** Show the moving specular highlight (default true). */
+  /** Show the moving specular highlight (default false: surfaces are paper now). */
   specular?: boolean;
 };
 
@@ -16,7 +16,7 @@ export function GlassCard({
   ref: externalRef,
   className,
   children,
-  specular = true,
+  specular = false,
   onPointerMove,
   ...rest
 }: Props) {

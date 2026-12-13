@@ -8,3 +8,5 @@ export { ScrambleText } from "./ScrambleText";
 export { ScrollRevealText } from "./ScrollRevealText";
 export { SectionHeading } from "./SectionHeading";
 export { SplitText } from "./SplitText";
+export { Scribble } from "./Scribble";
+export { Stamp } from "./Stamp";

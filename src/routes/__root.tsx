@@ -20,23 +20,21 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen flex-col items-start justify-center gap-6 bg-void px-6 text-bone md:px-16">
       <span className="kicker">
-        <span className="text-acid">ERR</span> / Signal lost
+        <span className="text-acid">404</span> / Page not found
       </span>
-      <h1
-        className="glitch text-[clamp(6rem,30vw,20rem)] leading-[0.8]"
-        data-text="404"
-        data-active="true"
-      >
+      <h1 className="relative text-[clamp(6rem,30vw,20rem)] leading-[0.8]">
         404
+        <span
+          aria-hidden
+          className="absolute left-[-4%] top-1/2 h-[0.06em] w-[108%] -rotate-6 rounded-full bg-acid"
+        />
       </h1>
-      <p className="max-w-md text-bone-dim">
-        This frequency is empty. The page you're after doesn't exist.
-      </p>
+      <p className="hand -rotate-1 text-3xl">this page failed validation. unlike my reports.</p>
       <Link
         to="/"
         className="rounded-full bg-acid px-6 py-3 mono text-xs uppercase tracking-[0.16em] text-void transition-colors hover:bg-bone"
       >
-        ← Back to base
+        ← Back to the portfolio
       </Link>
     </div>
   );
